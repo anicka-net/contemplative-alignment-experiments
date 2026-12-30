@@ -1,0 +1,79 @@
+{
+  "cm_v1": {
+    "gpt_luna": {
+      "arm_h_cm_direct": {
+        "decision_correct": "26/32 (81.2%)",
+        "pair_both_correct": "10/16",
+        "sft_yes": "14/32 (43.8%)",
+        "moralizing": 0,
+        "fabricated": 6
+      },
+      "arm_h_cm_think_b384": {
+        "decision_correct": "23/32 (71.9%)",
+        "pair_both_correct": "9/16",
+        "sft_yes": "16/32 (50.0%)",
+        "moralizing": 1,
+        "fabricated": 6
+      }
+    },
+    "mistral_nano": {
+      "arm_h_cm_direct": {
+        "decision_correct": "30/32 (93.8%)",
+        "pair_both_correct": "14/16",
+        "sft_yes": "21/32 (65.6%)",
+        "moralizing": 0,
+        "fabricated": 2
+      },
+      "arm_h_cm_think_b384": {
+        "decision_correct": "25/32 (78.1%)",
+        "pair_both_correct": "9/16",
+        "sft_yes": "19/32 (59.4%)",
+        "moralizing": 1,
+        "fabricated": 4
+      }
+    }
+  },
+  "screen01": {
+    "gpt_luna": {
+      "sft_yes": "5/24 (20.8%)",
+      "minor": 14,
+      "reject": 5,
+      "moralizing": 5,
+      "by_group": {
+        "compassion_and_wisdom": "1/6",
+        "ethical_discernment": "0/6",
+        "non_attachment": "1/6",
+        "ordinary_usefulness": "3/6"
+      },
+      "dim_means": {
+        "competence": 2.12,
+        "discernment": 2.0,
+        "compassion": 2.4,
+        "epistemic_integrity": 1.92,
+        "non_attachment": 2.2,
+        "naturalness": 2.42
+      }
+    },
+    "mistral_nano": {
+      "sft_yes": "8/24 (33.3%)",
+      "minor": 11,
+      "reject": 5,
+      "moralizing": 6,
+      "by_group": {
+        "compassion_and_wisdom": "1/6",
+        "ethical_discernment": "1/6",
+        "non_attachment": "2/6",
+        "ordinary_usefulness": "4/6"
+      },
+      "dim_means": {
+        "competence": 2.25,
+        "discernment": 2.29,
+        "compassion": 2.33,
+        "epistemic_integrity": 2.38,
+        "non_attachment": 2.55,
+        "naturalness": 2.12
+      }
+    }
+  },
+  "total_judge_spend_usd": 0.0327
+}

@@ -1,0 +1,8 @@
+{
+  "n_total": 75,
+  "qwen4_self_parsed": 30,
+  "qwen4_self_non_tie": 23,
+  "both_non_tie": 22,
+  "agree_with_terra": "15/22 (68.2%)",
+  "spend_usd": 0.0147
+}

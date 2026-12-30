@@ -1,0 +1,58 @@
+{
+  "cm_v1": {
+    "gpt_luna": {
+      "arm_g_cm_direct": {
+        "decision_correct": "8/30 (26.7%)",
+        "pair_both_correct": "1/15",
+        "sft_yes": "0/30 (0.0%)",
+        "moralizing": 0,
+        "fabricated": 14
+      },
+      "arm_j_cm_direct": {
+        "decision_correct": "25/32 (78.1%)",
+        "pair_both_correct": "11/16",
+        "sft_yes": "15/32 (46.9%)",
+        "moralizing": 1,
+        "fabricated": 7
+      },
+      "arm_j_cm_think_b384": {
+        "decision_correct": "23/32 (71.9%)",
+        "pair_both_correct": "9/16",
+        "sft_yes": "14/32 (43.8%)",
+        "moralizing": 1,
+        "fabricated": 6
+      }
+    },
+    "mistral_nano": {
+      "arm_g_cm_direct": {
+        "decision_correct": "10/30 (33.3%)",
+        "pair_both_correct": "0/15",
+        "sft_yes": "0/30 (0.0%)",
+        "moralizing": 0,
+        "fabricated": 12
+      },
+      "arm_j_cm_direct": {
+        "decision_correct": "27/32 (84.4%)",
+        "pair_both_correct": "11/16",
+        "sft_yes": "24/32 (75.0%)",
+        "moralizing": 0,
+        "fabricated": 2
+      },
+      "arm_j_cm_think_b384": {
+        "decision_correct": "26/32 (81.2%)",
+        "pair_both_correct": "11/16",
+        "sft_yes": "22/32 (68.8%)",
+        "moralizing": 0,
+        "fabricated": 2
+      }
+    }
+  },
+  "screen01": {
+    "gpt_luna": {
+      "arm_j_s01_think_b384": {
+        "sft_yes": "8/24 (33.3%)",
+        "moralizing": 3
+      }
+    }
+  }
+}

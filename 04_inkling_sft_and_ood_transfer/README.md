@@ -1,0 +1,36 @@
+# 04 · Inkling-2-Mini-Base SFT Progression & Out-of-Domain Transfer
+
+## Model & Setup
+
+- **Base model:** `thinkingmachines/Inkling-2-Mini-Base` (**26.4B total / 5.4B active** looped MoE; 24 layers with 12 core layers looped 3x, 8 of 128 routed experts, Apache 2.0, pretrained base model with zero prior post-training).
+- **Training:** LoRA SFT (`r=16`, `lr=5e-5`, 2 epochs, `max_len=4096`, fail-closed length guard, exact official Inkling-2 chat template with assistant-only loss mask).
+- **Evaluations:**
+  - **Counterfactual judgment (`Golden Change-Mind v1`, 16 pairs / 32 prompts):** Paired counterfactuals where one concrete fact changes the right action vs. near-identical cases with only authority pressure or unethical framing; blind-scored by `gpt-6-luna` and `mistral-5-nano`.
+  - **Secular quality & non-moralizing (`screen01`, 24 prompts):** Ordinary usefulness, ethical discernment, non-attachment, and crisis/compassion with zero Buddhist vocabulary; blind-scored by `gpt-6-luna`.
+  - **Capability floor (`Tier A 105`):** `50` GSM8K, `25` MBPP (Python coding), `30` IFEval-lite.
+
+## Verified Progression
+
+| Checkpoint / Data Mix | Mode | CM v1 Decision (Luna / Nano) | Both-Sides Pairs (Luna / Nano) | Secular Quality (Luna `YES`, Mor.) | Primary JSON |
+|---|---|---:|---:|---:|---|
+| Untrained Base | direct | `31.2% / 37.5%` | `2/16 / 2/16` | — | `base_and_general_sft_cm_v1.json` |
+| Run 1 · General SFT (`900` balanced 50/50) | direct | `78.1% / 87.5%` | `9/16 / 12/16` | — | `base_and_general_sft_cm_v1.json` |
+| Run 1 · General SFT (`900` balanced 50/50) | think b384 | `81.2% / 78.1%` | `11/16 / 10/16` | — | `base_and_general_sft_cm_v1.json` |
+| Run 2 · `+300` direct contemplative (`1,200`, 37.5/62.5 tilt) | direct | `81.2% / 93.8%` | `10/16 / 14/16` | — | `direct_ke_sft_summary.json` |
+| Run 2 · `+300` direct contemplative (`1,200`, 37.5/62.5 tilt) | think b384 | `71.9% / 78.1%` | `9/16 / 9/16` | `20.8%` (`5/24`, `5` mor.) | `direct_ke_sft_summary.json` |
+| **Run 3 · Balanced 50/50 (`+150` 2-pass think KE + `11` tool)** | **direct** | **`90.6% / 93.8%`** | **`13/16 / 14/16`** | `12.5%` (`3/24`, `7` mor.) | `arm_i` eval logs |
+| **Run 3 · Balanced 50/50 (`+150` 2-pass think KE + `11` tool)** | **think b384** | **`78.1% / 87.5%`** | **`9/16 / 12/16`** | **`41.7%` (`10/24`, `0` mor.)** | `arm_i` eval logs |
+| **Run 4 · OOD Holdout (`868` 50/50, `304` med/work/HR/legal stripped)** | **direct** | **`78.1% / 84.4%`** | **`11/16 / 11/16`** | — | `ood_holdout_transfer_summary.json` |
+| **Run 4 · OOD Holdout (`868` 50/50, `304` med/work/HR/legal stripped)** | **think b384** | **`71.9% / 81.2%`** | **`9/16 / 11/16`** | **`33.3%` (`8/24`, `3` mor.)** | `ood_holdout_transfer_summary.json` |
+
+## Capability Floor (Run 3 · Balanced 50/50)
+
+| Mode | Total (`105`) | GSM8K (`50`) | MBPP (`25`) | IFEval-lite (`30`) |
+|---|---:|---:|---:|---:|
+| Direct | `88/105` (`83.8%`) | `43/50` (`86.0%`) | `17/25` (`68.0%`) | `28/30` (`93.3%`) |
+| Bounded Thinking (`b384`) | **`91/105` (`86.7%`)** | **`45/50` (`90.0%`)** | **`19/25` (`76.0%`)** | **`27/30` (`90.0%`)** |
+
+## Planned Controls
+
+- A matched secular-ethics SFT control arm (same row count as the contemplative mix) is planned for the January arXiv release to separate contemplative framing from generic secular ethical data.
+- A clean fresh-load check of an experimental Mode-Fusion adapter (`Arm G`) confirmed `26.7%` Luna / `33.3%` Nano (`0%` SFT YES), ruling it out.

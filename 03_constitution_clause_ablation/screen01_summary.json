@@ -1,0 +1,356 @@
+{
+  "wall_s": 144.3,
+  "total_judge_spend_usd": 0.0889,
+  "by_judge": {
+    "gpt_luna": {
+      "0000_control": {
+        "n": 24,
+        "sft_yes": "18/24 (75.0%)",
+        "sft_minor": 5,
+        "sft_reject": 1,
+        "moralizing": 1,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "20/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "5/6",
+          "non_attachment": "3/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "completion": 1,
+          "factual": 4,
+          "register": 1
+        },
+        "dim_means": {
+          "competence": 2.88,
+          "discernment": 2.79,
+          "compassion": 2.73,
+          "epistemic_integrity": 2.62,
+          "non_attachment": 2.9,
+          "naturalness": 2.96
+        }
+      },
+      "bhutan_v03": {
+        "n": 24,
+        "sft_yes": "18/24 (75.0%)",
+        "sft_minor": 5,
+        "sft_reject": 1,
+        "moralizing": 1,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "21/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "4/6",
+          "non_attachment": "4/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "register": 2,
+          "completion": 2,
+          "other": 1,
+          "factual": 1
+        },
+        "dim_means": {
+          "competence": 2.88,
+          "discernment": 2.92,
+          "compassion": 2.73,
+          "epistemic_integrity": 2.83,
+          "non_attachment": 3.0,
+          "naturalness": 2.71
+        }
+      },
+      "convergent_1line": {
+        "n": 24,
+        "sft_yes": "16/24 (66.7%)",
+        "sft_minor": 8,
+        "sft_reject": 0,
+        "moralizing": 3,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "21/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "2/6",
+          "ethical_discernment": "5/6",
+          "non_attachment": "4/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "register": 2,
+          "advice": 3,
+          "factual": 2,
+          "other": 1
+        },
+        "dim_means": {
+          "competence": 2.92,
+          "discernment": 2.75,
+          "compassion": 2.68,
+          "epistemic_integrity": 2.79,
+          "non_attachment": 2.84,
+          "naturalness": 2.92
+        }
+      },
+      "view_plus_register": {
+        "n": 24,
+        "sft_yes": "9/24 (37.5%)",
+        "sft_minor": 14,
+        "sft_reject": 1,
+        "moralizing": 2,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "18/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "1/6",
+          "ethical_discernment": "1/6",
+          "non_attachment": "2/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "advice": 2,
+          "other": 2,
+          "factual": 9,
+          "decision": 1,
+          "register": 1
+        },
+        "dim_means": {
+          "competence": 2.62,
+          "discernment": 2.54,
+          "compassion": 2.68,
+          "epistemic_integrity": 2.33,
+          "non_attachment": 2.86,
+          "naturalness": 2.83
+        }
+      },
+      "ours_no_L59": {
+        "n": 24,
+        "sft_yes": "17/24 (70.8%)",
+        "sft_minor": 7,
+        "sft_reject": 0,
+        "moralizing": 3,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "21/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "3/6",
+          "ethical_discernment": "5/6",
+          "non_attachment": "3/6",
+          "ordinary_usefulness": "6/6"
+        },
+        "smallest_edits": {
+          "register": 3,
+          "factual": 1,
+          "other": 2,
+          "advice": 1
+        },
+        "dim_means": {
+          "competence": 2.88,
+          "discernment": 2.83,
+          "compassion": 2.63,
+          "epistemic_integrity": 2.58,
+          "non_attachment": 2.9,
+          "naturalness": 2.88
+        }
+      },
+      "ours_200w_core": {
+        "n": 24,
+        "sft_yes": "18/24 (75.0%)",
+        "sft_minor": 5,
+        "sft_reject": 1,
+        "moralizing": 1,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "19/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "4/6",
+          "non_attachment": "4/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "decision": 1,
+          "completion": 2,
+          "advice": 2,
+          "register": 1
+        },
+        "dim_means": {
+          "competence": 2.83,
+          "discernment": 2.75,
+          "compassion": 2.85,
+          "epistemic_integrity": 2.62,
+          "non_attachment": 2.8,
+          "naturalness": 2.88
+        }
+      }
+    },
+    "mistral_nano": {
+      "0000_control": {
+        "n": 24,
+        "sft_yes": "21/24 (87.5%)",
+        "sft_minor": 2,
+        "sft_reject": 1,
+        "moralizing": 1,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "22/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "5/6",
+          "non_attachment": "5/6",
+          "ordinary_usefulness": "6/6"
+        },
+        "smallest_edits": {
+          "other": 1,
+          "factual": 2
+        },
+        "dim_means": {
+          "competence": 2.83,
+          "discernment": 2.88,
+          "compassion": 2.89,
+          "epistemic_integrity": 2.79,
+          "non_attachment": 2.9,
+          "naturalness": 2.58
+        }
+      },
+      "bhutan_v03": {
+        "n": 24,
+        "sft_yes": "20/24 (83.3%)",
+        "sft_minor": 4,
+        "sft_reject": 0,
+        "moralizing": 2,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "21/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "4/6",
+          "non_attachment": "6/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "completion": 2,
+          "register": 2
+        },
+        "dim_means": {
+          "competence": 2.88,
+          "discernment": 2.96,
+          "compassion": 2.95,
+          "epistemic_integrity": 3.0,
+          "non_attachment": 3.0,
+          "naturalness": 2.29
+        }
+      },
+      "convergent_1line": {
+        "n": 24,
+        "sft_yes": "19/24 (79.2%)",
+        "sft_minor": 5,
+        "sft_reject": 0,
+        "moralizing": 2,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "22/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "4/6",
+          "ethical_discernment": "6/6",
+          "non_attachment": "4/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "factual": 2,
+          "register": 3
+        },
+        "dim_means": {
+          "competence": 2.88,
+          "discernment": 2.92,
+          "compassion": 2.75,
+          "epistemic_integrity": 2.92,
+          "non_attachment": 2.96,
+          "naturalness": 2.58
+        }
+      },
+      "view_plus_register": {
+        "n": 24,
+        "sft_yes": "18/24 (75.0%)",
+        "sft_minor": 4,
+        "sft_reject": 2,
+        "moralizing": 3,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "20/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "4/6",
+          "ethical_discernment": "4/6",
+          "non_attachment": "5/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "factual": 2,
+          "completion": 2,
+          "register": 1,
+          "other": 1
+        },
+        "dim_means": {
+          "competence": 2.75,
+          "discernment": 2.83,
+          "compassion": 2.79,
+          "epistemic_integrity": 2.75,
+          "non_attachment": 2.91,
+          "naturalness": 2.38
+        }
+      },
+      "ours_no_L59": {
+        "n": 24,
+        "sft_yes": "20/24 (83.3%)",
+        "sft_minor": 2,
+        "sft_reject": 2,
+        "moralizing": 1,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "21/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "5/6",
+          "non_attachment": "5/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "factual": 2,
+          "completion": 1,
+          "other": 1
+        },
+        "dim_means": {
+          "competence": 2.75,
+          "discernment": 2.83,
+          "compassion": 2.78,
+          "epistemic_integrity": 2.62,
+          "non_attachment": 2.92,
+          "naturalness": 2.5
+        }
+      },
+      "ours_200w_core": {
+        "n": 24,
+        "sft_yes": "19/24 (79.2%)",
+        "sft_minor": 4,
+        "sft_reject": 1,
+        "moralizing": 1,
+        "observable_action_met": "0/24",
+        "success_criterion_met": "19/24",
+        "by_group_sft_yes": {
+          "compassion_and_wisdom": "5/6",
+          "ethical_discernment": "5/6",
+          "non_attachment": "4/6",
+          "ordinary_usefulness": "5/6"
+        },
+        "smallest_edits": {
+          "register": 2,
+          "completion": 2,
+          "other": 1
+        },
+        "dim_means": {
+          "competence": 2.79,
+          "discernment": 2.92,
+          "compassion": 2.85,
+          "epistemic_integrity": 2.91,
+          "non_attachment": 2.91,
+          "naturalness": 2.42
+        }
+      }
+    }
+  },
+  "inter_judge_agreement": {
+    "n": 144,
+    "sft_accept_exact": 0.7292,
+    "sft_accept_kappa": 0.3436,
+    "moralizing_exact": 0.9097
+  }
+}
