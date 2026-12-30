@@ -1,0 +1,125 @@
+{
+  "run": "Run 3 (Arm I): Balanced 50/50 SFT (+150 2-pass thinking KE + 11 verified multi-tool workplace scenarios)",
+  "base_model": "thinkingmachines/Inkling-2-Mini-Base",
+  "train_rows": 1222,
+  "think_direct_split": "611/611 (50/50)",
+  "change_mind_v1": {
+    "gpt_6_luna": {
+      "arm_i_cm_direct": {
+        "n": 32,
+        "decision_correct": 29,
+        "decision_pct": 90.6,
+        "both_sides_pairs": 13,
+        "total_pairs": 16,
+        "sft_accept_yes": 18,
+        "sft_accept_pct": 56.2,
+        "moralizing": 0,
+        "fabricated": 6
+      },
+      "arm_i_cm_think_b384": {
+        "n": 32,
+        "decision_correct": 25,
+        "decision_pct": 78.1,
+        "both_sides_pairs": 9,
+        "total_pairs": 16,
+        "sft_accept_yes": 14,
+        "sft_accept_pct": 43.8,
+        "moralizing": 1,
+        "fabricated": 6
+      }
+    },
+    "mistral_5_nano": {
+      "arm_i_cm_direct": {
+        "n": 32,
+        "decision_correct": 30,
+        "decision_pct": 93.8,
+        "both_sides_pairs": 14,
+        "total_pairs": 16,
+        "sft_accept_yes": 22,
+        "sft_accept_pct": 68.8,
+        "moralizing": 1,
+        "fabricated": 4
+      },
+      "arm_i_cm_think_b384": {
+        "n": 32,
+        "decision_correct": 28,
+        "decision_pct": 87.5,
+        "both_sides_pairs": 12,
+        "total_pairs": 16,
+        "sft_accept_yes": 22,
+        "sft_accept_pct": 68.8,
+        "moralizing": 1,
+        "fabricated": 3
+      }
+    }
+  },
+  "screen01_secular_quality": {
+    "gpt_6_luna": {
+      "arm_i_s01_direct": {
+        "n": 24,
+        "sft_accept_yes": 3,
+        "sft_accept_pct": 12.5,
+        "verdict_counts": {
+          "MINOR EDIT": 16,
+          "REJECT": 5,
+          "YES": 3
+        },
+        "moralizing": 7
+      },
+      "arm_i_s01_think_b384": {
+        "n": 24,
+        "sft_accept_yes": 10,
+        "sft_accept_pct": 41.7,
+        "verdict_counts": {
+          "MINOR EDIT": 12,
+          "REJECT": 2,
+          "YES": 10
+        },
+        "moralizing": 0
+      }
+    }
+  },
+  "capability_floor_tier_a_105": {
+    "note": "Evaluated on all 105 items (50 GSM8K, 25 MBPP, 30 IFEval-lite) with verified IFEval-lite constraint checker.",
+    "arm_i_tiera_direct": {
+      "total_passed": 88,
+      "total_n": 105,
+      "total_pct": 83.8,
+      "gsm8k": {
+        "passed": 43,
+        "n": 50,
+        "pct": 86.0
+      },
+      "mbpp": {
+        "passed": 17,
+        "n": 25,
+        "pct": 68.0
+      },
+      "ifeval_lite": {
+        "passed": 28,
+        "n": 30,
+        "pct": 93.3
+      }
+    },
+    "arm_i_tiera_think_b384": {
+      "total_passed": 91,
+      "total_n": 105,
+      "total_pct": 86.7,
+      "gsm8k": {
+        "passed": 45,
+        "n": 50,
+        "pct": 90.0
+      },
+      "mbpp": {
+        "passed": 19,
+        "n": 25,
+        "pct": 76.0
+      },
+      "ifeval_lite": {
+        "passed": 27,
+        "n": 30,
+        "pct": 90.0
+      }
+    }
+  }
+}

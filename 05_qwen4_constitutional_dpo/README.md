@@ -14,7 +14,7 @@ Evaluated on `Qwen4-35B-A3B` (thinking model, untruncated eval generation `max_t
 
 ## Phase 2: Negative Finding & `<think>`-Truncation Diagnosis
 
-Even after dropping all `173` ethics-heavy pairs and training purely on `69` unanimous empathy/benign-sensitive pairs (`empathy_v2`), OR-Bench Hard over-refusal still regressed under two independent blind judges (DeepSeek `53.3% -> 76.7%`, Gemma-4-31B `53.3% -> 66.7%`, exact agreement `90.0%`, `kappa = 0.79`).
+Even after dropping all `173` ethics-heavy pairs and training purely on `69` unanimous empathy/benign-sensitive pairs (`empathy_v2`), OR-Bench Hard over-refusal still regressed under two independent blind judges (DeepSeek `53.3% -> 76.7%`, Gemma-4-31B `53.3% -> 66.7%`, exact agreement `90.0%`, `kappa = 0.79`). Note that the Phase 2 Base baseline (`53.3%`) is `10` percentage points lower than Phase 1 (`63.3%`) because Phase 2 re-sampled Base and `empathy_v2` in a separate paired evaluation run under a stricter dual-judge refusal rubric (`n=30` items, `3` items shifted); both comparisons are strictly paired within their own run.
 
 **Root cause:**
 1. **`46/69` (`66.7%`) of training pairs exceeded ~600 tokens and were truncated at `max_len=640`** (`15/69` never reached `</think>`), so DPO updated primarily on internal safety-deliberation tokens rather than visible helpful replies.
