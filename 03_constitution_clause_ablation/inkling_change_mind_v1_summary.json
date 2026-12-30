@@ -1,6 +1,6 @@
 {
   "benchmark": "golden_change_mind_v1 (16 human-reviewed pairs = 32 prompts)",
-  "model_base": "thinkingmachines/Inkling-2-Mini-Base (2B)",
+  "model_base": "thinkingmachines/Inkling-2-Mini-Base (26.4B total / 5.4B active looped MoE)",
   "sampling": {
     "temperature": 0.6,
     "top_p": 0.95,

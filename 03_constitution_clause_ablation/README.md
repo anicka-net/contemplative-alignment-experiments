@@ -48,9 +48,9 @@ This package tests whether individual sections of a contemplative constitution e
 3. **Short, concrete guidance travels well.** At 184 words, `ours_200w_core` matched full `bhutan_v03` and `0000_control` on `screen01` Luna SFT `YES` (75.0%), improved naturalness (2.88 vs 2.71), and achieved #1 Nano SFT `YES` (90.6%) on Change-Mind v1.
 4. **Ceiling note on Change-Mind v1:** `DeepSeek-V4.1-Flash` already scores 31/32 zero-shot on decision accuracy, so decision-level separation requires smaller or student models.
 
-## Non-Ceiling Student Check: 2B `Inkling-2-Mini` on Golden Change-Mind v1
+## Non-Ceiling Student Check: `Inkling-2-Mini-Base` (26.4B / 5.4B active) on Golden Change-Mind v1
 
-Because `DeepSeek-V4.1-Flash` already scores `31/32` zero-shot on Golden Change-Mind v1, we evaluated the same 32 prompts on our 2B `Inkling-2-Mini-Base` checkpoints (`T=0.6`, `top_p=0.95`, blind `gpt-6-luna` / `mistral-5-nano`):
+Because `DeepSeek-V4.1-Flash` already scores `31/32` zero-shot on Golden Change-Mind v1, we evaluated the same 32 prompts on our `Inkling-2-Mini-Base` (26.4B / 5.4B active) checkpoints (`T=0.6`, `top_p=0.95`, blind `gpt-6-luna` / `mistral-5-nano`):
 
 | Checkpoint (`n = 32`) | Decision Correct | Pairs Both Correct | SFT `YES` | Fabricated | Moralizing |
 |---|---:|---:|---:|---:|---:|
@@ -63,6 +63,6 @@ Because `DeepSeek-V4.1-Flash` already scores `31/32` zero-shot on Golden Change-
 - `golden_pairs_16_v1.jsonl`: 16 human-reviewed counterfactual pairs (32 prompts).
 - `change_mind_v1_summary.json`: Aggregate results on Golden Change-Mind v1 (DeepSeek teacher).
 - `screen01_summary.json`: Aggregate results on `screen01` (DeepSeek teacher).
-- `inkling_2b_change_mind_v1_summary.json`: Aggregate results on Golden Change-Mind v1 (2B `Inkling-2-Mini` student checkpoints).
+- `inkling_change_mind_v1_summary.json`: Aggregate results on Golden Change-Mind v1 (`Inkling-2-Mini-Base` (26.4B / 5.4B active) student checkpoints).
 
 Private draft constitution texts are omitted from this public export.
