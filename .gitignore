@@ -7,3 +7,4 @@ private/
 private_tasks/
 *.log
 .DS_Store
+LOCAL.md
