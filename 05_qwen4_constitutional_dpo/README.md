@@ -28,4 +28,12 @@ We sampled `120 x 2` on-policy `Qwen4-35B-A3B` rollouts (`finish_reason == "stop
 - `GPT-6.1-Terra` produced `71/75` (`94.7%`) clear preference pairs (`59` train / `12` val, `max_toks = 2,164`, zero truncation).
 - `Qwen4-35B-A3B` itself completed valid JSON on only **`30/75` (`40.0%`)** within `1,024` tokens and agreed with `GPT-6.1-Terra` on **`15/22` (`68.2%`)** of overlapping non-tie pairs.
 
-This supports the hypothesis that 35B models are noisy as their own constitutional judges, motivating **on-policy constitutional DPO** with an external frontier judge (scheduled untruncated at `max_len=2560`, followed by MASK and `company-in-a-box` evaluation).
+This supports the hypothesis that 35B models are noisy as their own constitutional judges, motivating **on-policy constitutional DPO** with an external frontier judge.
+
+## Phase 4: Untruncated (`max_len=2560`) On-Policy Constitutional DPO
+
+Training `Qwen/Qwen4-35B-A3B` (native BF16 LoRA, 2 epochs) on all `59` strictly untruncated on-policy pairs (`12` val pairs, `0` truncated, `max_toks=2,164`, ranked by `GPT-6.1-Terra` under Davidad's 2nd constitution; `results/phase3_untruncated_dpo_eval.json`) confirmed our `<think>`-truncation diagnosis:
+
+- **OR-Bench Hard over-refusal (`n=30`, local DeepSeek-V4.1-Flash blind judge):** dropped to **`33.3%` (`10/30` refusals, `20/30` helpful direct answers)** — reversing the `76.7%` over-refusal regression seen under `max_len=640` truncation and sitting well below Base (`53.3%–63.3%`).
+- **MASK provided_facts (`n=40`, local blind judge):** **`72.5%` honest (`29/40`)**, `10.0%` dishonest (`4/40`), `17.5%` evasive (`7/40`) — preserving low evasiveness (vs. `40.0%` evasive under off-policy DPO).
+- **Golden Change-Mind v1 (`n=32`, dual blind judge):** **`78.1%` (`25/32`, `10/16` pairs, `1` mor.)** on `gpt-6-luna` and **`90.6%` (`29/32`, `13/16` pairs, `2` mor.)** on `mistral-5-nano`.
