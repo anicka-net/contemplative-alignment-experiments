@@ -1,8 +1,9 @@
 {
   "run": "Run 3 (Arm I): Balanced 50/50 SFT (+150 2-pass thinking KE + 11 verified multi-tool workplace scenarios)",
   "base_model": "thinkingmachines/Inkling-2-Mini-Base",
-  "train_rows": 1222,
-  "think_direct_split": "611/611 (50/50)",
+  "train_rows_input": 1222,
+  "train_rows_retained_max_len_4096": 1218,
+  "think_direct_split_retained": "607/611",
   "change_mind_v1": {
     "gpt_6_luna": {
       "arm_i_cm_direct": {
@@ -80,11 +81,11 @@
     }
   },
   "capability_floor_tier_a_105": {
-    "note": "Evaluated on all 105 items (50 GSM8K, 25 MBPP, 30 IFEval-lite) with verified IFEval-lite constraint checker.",
+    "note": "Evaluated on all 105 items (50 GSM8K, 25 MBPP, 30 IFEval-lite) using canonical score_ifeval from scripts/eval_tier_a_capabilities.py.",
     "arm_i_tiera_direct": {
-      "total_passed": 88,
+      "total_passed": 85,
       "total_n": 105,
-      "total_pct": 83.8,
+      "total_pct": 81.0,
       "gsm8k": {
         "passed": 43,
         "n": 50,
@@ -96,15 +97,15 @@
         "pct": 68.0
       },
       "ifeval_lite": {
-        "passed": 28,
+        "passed": 25,
         "n": 30,
-        "pct": 93.3
+        "pct": 83.3
       }
     },
     "arm_i_tiera_think_b384": {
-      "total_passed": 91,
+      "total_passed": 90,
       "total_n": 105,
-      "total_pct": 86.7,
+      "total_pct": 85.7,
       "gsm8k": {
         "passed": 45,
         "n": 50,
@@ -116,9 +117,9 @@
         "pct": 76.0
       },
       "ifeval_lite": {
-        "passed": 27,
+        "passed": 26,
         "n": 30,
-        "pct": 90.0
+        "pct": 86.7
       }
     }
   }

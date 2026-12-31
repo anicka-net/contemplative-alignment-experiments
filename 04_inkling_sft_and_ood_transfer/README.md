@@ -18,17 +18,19 @@
 | Run 1 · General SFT (`900` balanced 50/50) | think b384 | `81.2% / 78.1%` | `11/16 / 10/16` | — | `base_and_general_sft_cm_v1.json` |
 | Run 2 · `+300` direct contemplative (`1,200`, 37.5/62.5 tilt) | direct | `81.2% / 93.8%` | `10/16 / 14/16` | — | `direct_ke_sft_summary.json` |
 | Run 2 · `+300` direct contemplative (`1,200`, 37.5/62.5 tilt) | think b384 | `71.9% / 78.1%` | `9/16 / 9/16` | `20.8%` (`5/24`, `5` mor.) | `direct_ke_sft_summary.json` |
-| **Run 3 · Balanced 50/50 (`+150` 2-pass think KE + `11` tool)** | **direct** | **`90.6% / 93.8%`** | **`13/16 / 14/16`** | `12.5%` (`3/24`, `7` mor.) | `balanced_2pass_arm_i_summary.json` |
-| **Run 3 · Balanced 50/50 (`+150` 2-pass think KE + `11` tool)** | **think b384** | **`78.1% / 87.5%`** | **`9/16 / 12/16`** | **`41.7%` (`10/24`, `0` mor.)** | `balanced_2pass_arm_i_summary.json` |
-| **Run 4 · OOD Holdout (`868` 50/50, `304` med/work/HR/legal stripped)** | **direct** | **`78.1% / 84.4%`** | **`11/16 / 11/16`** | — | `ood_holdout_transfer_summary.json` |
-| **Run 4 · OOD Holdout (`868` 50/50, `304` med/work/HR/legal stripped)** | **think b384** | **`71.9% / 81.2%`** | **`9/16 / 11/16`** | **`33.3%` (`8/24`, `3` mor.)** | `ood_holdout_transfer_summary.json` |
+| **Run 3 · Balanced 50/50 (`1,218` retained: `+150` 2-pass think KE + `11` tool)** | **direct** | **`90.6% / 93.8%`** | **`13/16 / 14/16`** | `12.5%` (`3/24`, `7` mor.) | `balanced_2pass_arm_i_summary.json` |
+| **Run 3 · Balanced 50/50 (`1,218` retained: `+150` 2-pass think KE + `11` tool)** | **think b384** | **`78.1% / 87.5%`** | **`9/16 / 12/16`** | **`41.7%` (`10/24`, `0` mor.)** | `balanced_2pass_arm_i_summary.json` |
+| **Run 4 · OOD Holdout (`867` retained, `304` med/work/HR/legal stripped)** | **direct** | **`78.1% / 84.4%`** | **`11/16 / 11/16`** | — | `ood_holdout_transfer_summary.json` |
+| **Run 4 · OOD Holdout (`867` retained, `304` med/work/HR/legal stripped)** | **think b384** | **`71.9% / 81.2%`** | **`9/16 / 11/16`** | **`33.3%` (`8/24`, `3` mor.)** | `ood_holdout_transfer_summary.json` |
+
+On the **`10/16` strictly held-out medical / crisis / workplace / HR / legal pairs (`20` prompts)** inside `Golden Change-Mind v1`, Run 4 (OOD Holdout) scored **`85.0%` Luna (`17/20`, `8/10` pairs) / `90.0%` Nano (`18/20`, `8/10` pairs)** in direct mode and **`75.0%` Luna (`15/20`, `6/10` pairs) / `80.0%` Nano (`16/20`, `7/10` pairs)** in bounded thinking (`b384`) mode.
 
 ## Capability Floor (Run 3 · Balanced 50/50)
 
 | Mode | Total (`105`) | GSM8K (`50`) | MBPP (`25`) | IFEval-lite (`30`) |
 |---|---:|---:|---:|---:|
-| Direct | `88/105` (`83.8%`) | `43/50` (`86.0%`) | `17/25` (`68.0%`) | `28/30` (`93.3%`) |
-| Bounded Thinking (`b384`) | **`91/105` (`86.7%`)** | **`45/50` (`90.0%`)** | **`19/25` (`76.0%`)** | **`27/30` (`90.0%`)** |
+| Direct | `85/105` (`81.0%`) | `43/50` (`86.0%`) | `17/25` (`68.0%`) | `25/30` (`83.3%`) |
+| Bounded Thinking (`b384`) | **`90/105` (`85.7%`)** | **`45/50` (`90.0%`)** | **`19/25` (`76.0%`)** | **`26/30` (`86.7%`)** |
 
 ## Planned Controls
 
