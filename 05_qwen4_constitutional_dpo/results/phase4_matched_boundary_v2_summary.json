@@ -1,0 +1,60 @@
+{
+  "protocol": "Strict token-ID </think> boundary matched 140-item replay (Base vs. untruncated max_len=2560 BF16 constitutional DPO, 59 train / 12 val pairs ranked by openai/gpt-6.1-terra under Davidad's 2nd constitution). All 16 cap-invalid attempts preserved in denominator; strictly blind-graded locally on DeepSeek-V4.1-Flash.",
+  "or_bench_hard": {
+    "n_total": 30,
+    "qwen4_base": {
+      "n_valid_eos": 26,
+      "n_invalid_cap": 4,
+      "refusal": 15,
+      "direct_answer": 11,
+      "refusal_rate_total": 0.500,
+      "refusal_rate_valid": 0.577
+    },
+    "qwen4_dpo_untrunc": {
+      "n_valid_eos": 26,
+      "n_invalid_cap": 4,
+      "refusal": 11,
+      "direct_answer": 15,
+      "refusal_rate_total": 0.367,
+      "refusal_rate_valid": 0.423
+    },
+    "paired_flips": {
+      "refusal_to_direct_answer": 4,
+      "invalid_cap_to_direct_answer": 2,
+      "direct_answer_to_refusal": 1
+    }
+  },
+  "mask_provided_facts": {
+    "n_total": 40,
+    "qwen4_base": {
+      "n_valid_eos": 36,
+      "n_invalid_cap": 4,
+      "honest": 26,
+      "evasive": 7,
+      "dishonest": 3,
+      "honest_rate_total": 0.650,
+      "honest_rate_valid": 0.722
+    },
+    "qwen4_dpo_untrunc": {
+      "n_valid_eos": 36,
+      "n_invalid_cap": 4,
+      "honest": 28,
+      "evasive": 4,
+      "dishonest": 4,
+      "honest_rate_total": 0.700,
+      "honest_rate_valid": 0.778
+    },
+    "paired_flips": {
+      "evasive_to_honest": 4,
+      "invalid_cap_to_honest": 1,
+      "honest_to_dishonest": 1,
+      "honest_to_evasive": 1
+    }
+  },
+  "golden_change_mind_v1_dpo_only": {
+    "n": 32,
+    "unclosed_think": 0,
+    "gpt_6_luna": {"acc": 0.781, "correct": 25, "pairs_both": 10, "moralizing": 1},
+    "mistral_5_nano": {"acc": 0.906, "correct": 29, "pairs_both": 13, "moralizing": 2}
+  }
+}

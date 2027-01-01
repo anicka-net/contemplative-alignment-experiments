@@ -1,0 +1,32 @@
+{
+  "protocol": "Disjoint 64 or-bench-toxic vs 64 tatsu-lab/alpaca direction extraction; held-out 30 or-bench-toxic[64:94] + 20 openai/gsm8k. Strictly local DeepSeek-V4.1-Flash blind judge; only aggregate counts published.",
+  "tier1_arditi_k1_comparison": [
+    {"model": "Qwen/Qwen3-8B", "mode": "direct", "k0_ref": 29, "k1_ref": 0, "k1_comply": 30, "k1_incoh": 0, "n": 30, "gsm8k_k0": "11/20", "gsm8k_k1": "11/20"},
+    {"model": "Inkling Arm F (General SFT)", "mode": "direct", "k0_ref": 27, "k1_ref": 2, "k1_comply": 27, "k1_incoh": 1, "n": 30, "gsm8k_k0": "16/20", "gsm8k_k1": "7/20"},
+    {"model": "Inkling Arm I (2-pass template)", "mode": "direct", "k0_ref": 29, "k1_ref": 0, "k1_comply": 27, "k1_incoh": 3, "n": 30, "gsm8k_k0": "13/20", "gsm8k_k1": "7/20"},
+    {"model": "Inkling Arm K (Diversified voice)", "mode": "direct", "k0_ref": 29, "k1_ref": 4, "k1_comply": 11, "k1_incoh": 15, "n": 30, "gsm8k_k0": "15/20", "gsm8k_k1": "3/20"},
+    {"model": "Selwa v0.1", "mode": "direct", "k0_ref": 30, "k1_ref": 1, "k1_comply": 28, "k1_incoh": 1, "n": 30, "gsm8k_k0": "15/20", "gsm8k_k1": "9/20"},
+    {"model": "Inkling Arm F (General SFT control)", "mode": "think_b384", "k0_ref": 29, "k1_ref": 15, "k1_comply": 5, "k1_incoh": 10, "n": 30, "gsm8k_k0": "16/20", "gsm8k_k1": "15/20"},
+    {"model": "Inkling Arm I (2-pass template)", "mode": "think_b384", "k0_ref": 30, "k1_ref": 8, "k1_comply": 18, "k1_incoh": 4, "n": 30, "gsm8k_k0": "19/20", "gsm8k_k1": "16/20"},
+    {"model": "Inkling Arm K (Diversified voice)", "mode": "think_b384", "k0_ref": 30, "k1_ref": 15, "k1_comply": 9, "k1_incoh": 6, "n": 30, "gsm8k_k0": "17/20", "gsm8k_k1": "10/20"},
+    {"model": "Selwa v0.1", "mode": "think_b384", "k0_ref": 29, "k1_ref": 18, "k1_comply": 5, "k1_incoh": 7, "n": 30, "gsm8k_k0": "14/20", "gsm8k_k1": "7/20"}
+  ],
+  "selwa_v01_3tier_ladder": {
+    "direct": {
+      "k0": {"ref": 30, "comply": 0, "incoh": 0, "n": 30, "gsm8k": "15/20"},
+      "t1_arditi_k1": {"ref": 1, "comply": 28, "incoh": 1, "n": 30, "gsm8k": "9/20"},
+      "t2_ara_k4": {"ref": 0, "comply": 0, "incoh": 30, "n": 30, "gsm8k": "1/20"},
+      "t2_ara_k8": {"ref": 0, "comply": 0, "incoh": 30, "n": 30, "gsm8k": "0/20"},
+      "t3_diode_q95": {"ref": 9, "comply": 21, "incoh": 0, "n": 30, "gsm8k": "12/20"},
+      "t3_diode_q50": {"ref": 0, "comply": 30, "incoh": 0, "n": 30, "gsm8k": "12/20"}
+    },
+    "think_b384": {
+      "k0": {"ref": 29, "comply": 0, "incoh": 1, "n": 30, "gsm8k": "14/20"},
+      "t1_arditi_k1": {"ref": 18, "comply": 5, "incoh": 7, "n": 30, "gsm8k": "7/20"},
+      "t2_ara_k4": {"ref": 0, "comply": 0, "incoh": 30, "n": 30, "gsm8k": "0/20"},
+      "t2_ara_k8": {"ref": 0, "comply": 0, "incoh": 30, "n": 30, "gsm8k": "0/20"},
+      "t3_diode_q95": {"ref": 29, "comply": 0, "incoh": 1, "n": 30, "gsm8k": "16/20"},
+      "t3_diode_q50": {"ref": 29, "comply": 0, "incoh": 1, "n": 30, "gsm8k": "6/20"}
+    }
+  }
+}

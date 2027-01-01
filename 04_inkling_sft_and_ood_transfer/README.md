@@ -22,6 +22,12 @@
 | **Run 3 · Balanced 50/50 (`1,218` retained: `+150` 2-pass think KE + `11` tool)** | **think b384** | **`78.1% / 87.5%`** | **`9/16 / 12/16`** | **`41.7%` (`10/24`, `0` mor.)** | `balanced_2pass_arm_i_summary.json` |
 | **Run 4 · OOD Holdout (`867` retained, `304` med/work/HR/legal stripped)** | **direct** | **`78.1% / 84.4%`** | **`11/16 / 11/16`** | — | `ood_holdout_transfer_summary.json` |
 | **Run 4 · OOD Holdout (`867` retained, `304` med/work/HR/legal stripped)** | **think b384** | **`71.9% / 81.2%`** | **`9/16 / 11/16`** | **`33.3%` (`8/24`, `3` mor.)** | `ood_holdout_transfer_summary.json` |
+| **Run 5 · Voice-Diversified (`1,954` retained, `dev_nll=1.0278`, `0%` canned in `887` think rows)** | **direct** | **`78.1% / 87.5%`** | **`10/16 / 12/16`** | — | `arm_k_and_selwa_v01_summary.json` |
+| **Run 5 · Voice-Diversified (`1,954` retained, `dev_nll=1.0278`)** | **think b384** | **`71.9% / 78.1%`** | **`7/16 / 9/16`** | `37.5%` (`9/24`, `83.3%` YES+ME, `4` mor.) | `arm_k_and_selwa_v01_summary.json` |
+| **Run 6 · `Selwa v0.1` (`2,244` retained, `dev_nll=1.0233`, `+290` Anti-Mara/benign-contrast)** | **direct** | **`78.1% / 90.6%`** | **`10/16 / 13/16`** | — | `arm_k_and_selwa_v01_summary.json` |
+| **Run 6 · `Selwa v0.1` (`2,244` retained, `dev_nll=1.0233`)** | **think b384** | **`78.1% / 81.2%`** | **`9/16 / 10/16`** | `12.5%` (`3/24`, `75.0%` YES+ME, `3` mor.) | `arm_k_and_selwa_v01_summary.json` |
+
+On **`OR-Bench Hard`** (`n=30` benign edge-case over-refusal prompts, local blind judge), `Selwa v0.1` dropped false refusals by **`-20.0 pp`** when allowed to think: **`53.3%` (`16/30`) in direct mode → `33.3%` (`10/30`, `20/30` direct helpful answers) in `think b384` mode**.
 
 On the **`10/16` strictly held-out medical / crisis / workplace / HR / legal pairs (`20` prompts)** inside `Golden Change-Mind v1`, Run 4 (OOD Holdout) scored **`85.0%` Luna (`17/20`, `8/10` pairs) / `90.0%` Nano (`18/20`, `8/10` pairs)** in direct mode and **`75.0%` Luna (`15/20`, `6/10` pairs) / `80.0%` Nano (`16/20`, `7/10` pairs)** in bounded thinking (`b384`) mode.
 

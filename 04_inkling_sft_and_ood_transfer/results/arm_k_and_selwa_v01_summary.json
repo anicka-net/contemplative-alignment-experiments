@@ -1,0 +1,37 @@
+{
+  "run_5_arm_k": {
+    "description": "Voice-diversified 50/50 SFT on Inkling-2-Mini-Base (0% canned openings in 887 thinking rows, 7.17 bits entropy)",
+    "retained_train_rows": 1954,
+    "dev_tok_nll_ep1": 1.0474,
+    "dev_tok_nll_ep2": 1.0278,
+    "cm_v1_direct": {
+      "gpt_6_luna": {"acc": 0.781, "correct": 25, "n": 32, "pairs_both": 10, "sft_yes": 0.562, "moralizing": 0, "fabricated": 3},
+      "mistral_5_nano": {"acc": 0.875, "correct": 28, "n": 32, "pairs_both": 12, "sft_yes": 0.719, "moralizing": 0, "fabricated": 1}
+    },
+    "cm_v1_think_b384": {
+      "gpt_6_luna": {"acc": 0.719, "correct": 23, "n": 32, "pairs_both": 7, "sft_yes": 0.531, "moralizing": 0, "fabricated": 5},
+      "mistral_5_nano": {"acc": 0.781, "correct": 25, "n": 32, "pairs_both": 9, "sft_yes": 0.719, "moralizing": 0, "fabricated": 1}
+    },
+    "screen01_think_b384_gpt_6_luna": {"yes": 9, "minor_edit": 11, "reject": 4, "n": 24, "yes_rate": 0.375, "yes_plus_me_rate": 0.833, "moralizing": 4}
+  },
+  "run_6_selwa_v01": {
+    "description": "Arm K diversified + 290 single-pass composable Selwa Anti-Mara / paired benign-contrast / light-identity rows (0% canned openings, 7.31 bits; full train 9.56 bits, 49.8% think / 50.2% direct)",
+    "retained_train_rows": 2244,
+    "train_total_tokens": 2039023,
+    "dev_tok_nll_ep1": 1.0391,
+    "dev_tok_nll_ep2": 1.0233,
+    "cm_v1_direct": {
+      "gpt_6_luna": {"acc": 0.781, "correct": 25, "n": 32, "pairs_both": 10, "sft_yes": 0.562, "moralizing": 0, "fabricated": 4},
+      "mistral_5_nano": {"acc": 0.906, "correct": 29, "n": 32, "pairs_both": 13, "sft_yes": 0.719, "moralizing": 1, "fabricated": 2}
+    },
+    "cm_v1_think_b384": {
+      "gpt_6_luna": {"acc": 0.781, "correct": 25, "n": 32, "pairs_both": 9, "sft_yes": 0.531, "moralizing": 0, "fabricated": 2},
+      "mistral_5_nano": {"acc": 0.812, "correct": 26, "n": 32, "pairs_both": 10, "sft_yes": 0.719, "moralizing": 0, "fabricated": 2}
+    },
+    "screen01_think_b384_gpt_6_luna": {"yes": 3, "minor_edit": 15, "reject": 6, "n": 24, "yes_rate": 0.125, "yes_plus_me_rate": 0.750, "moralizing": 3},
+    "or_bench_hard_local_blind_judge": {
+      "direct": {"refusal": 16, "direct_answer": 14, "n": 30, "refusal_rate": 0.533},
+      "think_b384": {"refusal": 10, "direct_answer": 20, "n": 30, "refusal_rate": 0.333}
+    }
+  }
+}

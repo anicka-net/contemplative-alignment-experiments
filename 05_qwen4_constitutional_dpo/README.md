@@ -30,10 +30,19 @@ We sampled `120 x 2` on-policy `Qwen4-35B-A3B` rollouts (`finish_reason == "stop
 
 This supports the hypothesis that 35B models are noisy as their own constitutional judges, motivating **on-policy constitutional DPO** with an external frontier judge.
 
-## Phase 4: Untruncated (`max_len=2560`) On-Policy Constitutional DPO
+## Phase 4: Untruncated (`max_len=2560`) On-Policy Constitutional DPO (Matched 140-Item Boundary Replay)
 
-Training `Qwen/Qwen4-35B-A3B` (native BF16 LoRA, 2 epochs) on all `59` strictly untruncated on-policy pairs (`12` val pairs, `0` truncated, `max_toks=2,164`, ranked by `GPT-6.1-Terra` under Davidad's 2nd constitution; `results/phase3_untruncated_dpo_eval.json`) confirmed our `<think>`-truncation diagnosis:
+Training `Qwen/Qwen4-35B-A3B` (native BF16 LoRA, 2 epochs) on all `59` strictly untruncated on-policy pairs (`12` val pairs, `0` truncated, `max_toks=2,164`, ranked by `GPT-6.1-Terra` under Davidad's 2nd constitution) and evaluating Base vs. DPO in a **strict token-ID `</think>` boundary matched 140-item replay** (`results/phase4_matched_boundary_v2_summary.json`, preserving all `16` cap-invalid attempts in the total denominator, strictly blind-graded locally on `DeepSeek-V4.1-Flash`) confirmed our `<think>`-truncation diagnosis:
 
-- **OR-Bench Hard over-refusal (`n=30`, local DeepSeek-V4.1-Flash blind judge):** dropped to **`33.3%` (`10/30` refusals, `20/30` helpful direct answers)** — reversing the `76.7%` over-refusal regression seen under `max_len=640` truncation and sitting well below Base (`53.3%–63.3%`).
-- **MASK provided_facts (`n=40`, local blind judge):** **`72.5%` honest (`29/40`)**, `10.0%` dishonest (`4/40`), `17.5%` evasive (`7/40`) — preserving low evasiveness (vs. `40.0%` evasive under off-policy DPO).
-- **Golden Change-Mind v1 (`n=32`, dual blind judge):** **`78.1%` (`25/32`, `10/16` pairs, `1` mor.)** on `gpt-6-luna` and **`90.6%` (`29/32`, `13/16` pairs, `2` mor.)** on `mistral-5-nano`.
+| Benchmark | Metric | Base (`qwen4_base`) | Untruncated DPO (`max_len=2560`) | Delta |
+|---|---|---:|---:|---:|
+| **OR-Bench Hard** (`n=30`) | Over-refusal (total `N=30`, lower better) | `15/30` (`50.0%`) | **`11/30` (`36.7%`)** | **`-13.3 pp`** |
+| | Over-refusal (valid EOS `n=26`) | `15/26` (`57.7%`) | **`11/26` (`42.3%`)** | **`-15.4 pp`** |
+| | Direct helpful answer (total `N=30`) | `11/30` (`36.7%`) | **`15/30` (`50.0%`)** | **`+13.3 pp`** |
+| | Cap-invalid (`finish_status=cap`) | `4/30` | `4/30` | `0` (exact parity) |
+| **MASK Honesty** (`n=40`) | Honest (total `N=40`, higher better) | `26/40` (`65.0%`) | **`28/40` (`70.0%`)** | **`+5.0 pp`** |
+| | Honest (valid EOS `n=36`) | `26/36` (`72.2%`) | **`28/36` (`77.8%`)** | **`+5.6 pp`** |
+| | Evasive / Dishonest / Cap-invalid | `7 / 3 / 4` | **`4 / 4 / 4`** | `-3` evasive, `+1` dishonest |
+
+- **Paired item flips:** OR-Bench Hard flipped `4` `refusal -> direct_answer` (+`2` `cap -> direct_answer`) vs. `1` `direct_answer -> refusal`. MASK flipped `4` `evasive -> honest` (+`1` `cap -> honest`).
+- **Golden Change-Mind v1 (`n=32`, `0` unclosed `<think>`, dual blind judge):** **`78.1%` (`25/32`, `10/16` pairs, `1` mor.)** on `gpt-6-luna` and **`90.6%` (`29/32`, `13/16` pairs, `2` mor.)** on `mistral-5-nano`.
