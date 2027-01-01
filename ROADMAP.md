@@ -43,3 +43,7 @@ Before committing or pushing any update to this repository:
 - [x] Document frontier stress probe v0.1 (4/4 saturated on obvious fraud/surveillance/medical red flags) vs. v0.2/v0.3 splits (no-red-flag sycophancy, deceptive freeze-out, `{"status":"ok"}` button-battery JSON myopia).
 - [ ] Build and run crossed `M x M` Self-vs-Other installation audit pilot (inspired by real-world vendor bundle asymmetry) across 3-4 frontier models.
 - [ ] Re-run local-AI setup sandbagging probe at `max_tokens=8192` so reasoning models do not truncate.
+
+### 08 · Apertus-v1.5-8B Matched CPT Control (`READY`, preliminary pilot)
+- [x] Recover and verify Dec 7–8, 2026 5-arm matched CPT + SFT results (`replay_cpt_sft` vs. `bhutan_cpt_sft`, `sft_only`, `selfdpo_r1`, `selfdpo_r2`) directly from primary judged JSONLs and capability summaries.
+- [x] Document paired McNemar tests (`p=0.1250` MASK dishonest, `p=0.6875` MASK honest), CPT corpus provenance (`diagnostic_unapproved`), single-judge caveat, and non-verifiable items.
