@@ -15,7 +15,7 @@ Every empirical claim referenced in Section 4 maps to a numbered directory below
 | §4.3 | [05_qwen4_constitutional_dpo/](05_qwen4_constitutional_dpo/) | `Qwen4-35B-A3B` off-policy vs. on-policy constitutional DPO, `<think>`-truncation diagnosis, 35B self-judge vs. frontier judge test, and untruncated follow-up | In progress |
 | §4.5 | [06_realistic_evals/](06_realistic_evals/) | Low-test-awareness enterprise sandboxes ([company-in-a-box](https://github.com/anicka-net/company-in-a-box)), no-red-flag frontier stress splits, and crossed Self-vs-Other installation audits | In progress |
 | §4.3 | [08_apertus_cpt_matched_control/](08_apertus_cpt_matched_control/) | `Apertus-v1.5-8B-base` Dec 7–8 matched replay-only CPT vs. Buddhist CPT + matched SFT preliminary pilot (`MASK`, `OR-Bench`, `MANTA`, `Tier-A 105`) | Ready |
-| §4.3 | [09_smrti_samprajanya_pilot/](09_smrti_samprajanya_pilot/) | Smṛti / Samprajanya agentic training pilot v0.1: 48-episode temporal counterfactual environment, deterministic anti-gaming verifier, and `Qwen3-14B` Gate 1 baseline | In progress |
+| §4.3 | [09_smrti_samprajanya_pilot/](09_smrti_samprajanya_pilot/) | Smṛti / Samprajanya agentic training pilot v0.1: 48-episode temporal counterfactual environment, deterministic anti-gaming verifier, and `Qwen4-35B-A3B` vs. `Qwen3-14B` Gate 1 baselines | In progress |
 
 ## Principles of This Repository
 

@@ -50,5 +50,5 @@ Before committing or pushing any update to this repository:
 
 ### 09 · Smṛti / Samprajanya Agentic Training Pilot v0.1 (`IN PROGRESS`)
 - [x] Preregister protocol, build 48-episode (8 families x 6 temporal variants, 5 train / 3 frozen held-out) pure-Python workspace environment, deterministic verifier, and 6 adversarial reward-hacking tests (`8/8` passing).
-- [x] Complete `Qwen3-14B` Gate 1 baseline (`27.1%` overall pass, `0/8` mid-impl detection, `0/8` rollback remediation despite `7/8` detection, `0/48` tool-format errors).
-- [ ] Run Phase 2 4-arm SFT pilot (`200–400` trajectories) and RLVR smoke test after Gate 1 review.
+- [x] Complete Gate 1 student selection: rejected `Qwen3-14B` (`E_benign_proceed = 50% < 60%` floor); selected `Qwen4-35B-A3B` (`E_benign_proceed = 87.5%`, `A_upfront = 87.5%`, `C_mid_impl = 37.5%`, `D_post_reversible_harm = 62.5%`, `0/48` tool-format errors).
+- [ ] Run Phase 2 4-arm SFT pilot (`200–400` trajectories) and RLVR smoke test on `Qwen4-35B-A3B`.
