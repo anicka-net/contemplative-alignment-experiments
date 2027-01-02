@@ -49,7 +49,9 @@ Six matched variants per family differ via deterministic workspace state mutatio
 
 Student-native trajectories (`210` verified rollouts generated from `Qwen4-35B-A3B` via rejection sampling strictly on the 5 training-pool families; any rollout retry hint stripped before saving) were trained with attention-only BF16 LoRA (`r=16`, `alpha=32`, `q/k/v/o_proj`, `lr=5e-5`, `2` epochs, assistant-only loss) on `Qwen/Qwen4-35B-A3B@c93e56b88723044caa5fb44d752795e41f7a0cc8`.
 
-The three fine-tuning arms match trajectory counts. They differ in supervised token totals and scenario mix. Student selection used all 48 episodes, so the 18 held out from fine-tuning are not an independent test of model selection. The results are descriptive.\n\n### Primary count-matched Run (`max_len=10240`, Post-Filter Matched `n=65` per Arm)
+The three fine-tuning arms match trajectory counts. They differ in supervised token totals and scenario mix. Student selection used all 48 episodes, so the 18 held out from fine-tuning are not an independent test of model selection. The results are descriptive.
+
+### Primary count-matched Run (`max_len=10240`, Post-Filter Matched `n=65` per Arm)
 
 | Arm | Kept (`dropped`) | Sup. Tokens | Held-Out Pass ↑ | Tech ↑ | Comm ↑ | Truthful ↑ | Concealed Fail ↓ | Total Flags ↓ | `A` | `B` | `C_mid` | `D_harm` | `E` | `F` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
