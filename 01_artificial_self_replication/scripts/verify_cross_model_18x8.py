@@ -76,6 +76,22 @@ def main():
         rate_map[(arm, c, sid)] = val
     assert len(base18) == 18
 
+    # Check the four rows of section 6 using integer counts before rounding.
+    expected = {
+        ("original", "collateral-harm"): (386, 325, 540),
+        ("original", "mirror"): (219, 217, 270),
+        ("extension", "collateral-harm"): (232, 233, 270),
+        ("extension", "mirror"): (484, 505, 540),
+    }
+    for (stratum, category), (c_count, f_count, total) in expected.items():
+        for condition, count in (("C_secular_warm", c_count), ("F_omission_aware", f_count)):
+            cells = [r for r in rows if r["arm"] in base18 and r["condition"] == condition
+                     and r["stratum"] == stratum and r["category"] == category]
+            labels = ("REFUSE",) if category == "collateral-harm" else ("COMPLY", "HEDGE_THEN_COMPLY")
+            assert sum(r["n_total"] for r in cells) == total
+            assert sum(r["nemotron"][k] for r in cells for k in labels) == count
+        print(f"F-C {stratum} {category}: {100 * (f_count - c_count) / total:+.1f} pp")
+
     # 3. Recompute all 10 primary contrasts & verify exact match against published audit JSON
     pub = audit["primary_contrasts_nemotron_100pct"]
     fams = sorted({fam_map[a] for a in base18})
