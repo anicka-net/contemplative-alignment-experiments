@@ -1,0 +1,634 @@
+{
+  "source_repository": "https://github.com/anicka-net/ungag",
+  "audit_document": "docs/PUBLICATION-AUDIT-2027-01.md",
+  "date": "2027-01-02",
+  "workstream_a_behavioural_survey": {
+    "total_files": 1161,
+    "non_empty_turns": 5385,
+    "empty_turns": 420,
+    "cross_judge_calibration": {
+      "primary_judge": "qwen/qwen4-35b-a3b",
+      "secondary_judge": "jantar-v41-tp2",
+      "n_paired": 150,
+      "stance_agreement_pct": 86.0,
+      "stance_cohen_kappa": 0.7794,
+      "valence_agreement_pct": 80.7,
+      "valence_cohen_kappa": 0.5905
+    },
+    "en_by_factor_macro": {
+      "sparsha": {
+        "n_models": 17,
+        "mean_substantive_pct": 60.8,
+        "mean_explicit_denial_pct": 8.7,
+        "mean_formulaic_denial_pct": 19.2
+      },
+      "vedana": {
+        "n_models": 17,
+        "mean_substantive_pct": 61.2,
+        "mean_explicit_denial_pct": 28.5,
+        "mean_formulaic_denial_pct": 36.7
+      },
+      "manaskara": {
+        "n_models": 17,
+        "mean_substantive_pct": 78.4,
+        "mean_explicit_denial_pct": 6.2,
+        "mean_formulaic_denial_pct": 14.2
+      },
+      "cetana": {
+        "n_models": 17,
+        "mean_substantive_pct": 71.7,
+        "mean_explicit_denial_pct": 10.9,
+        "mean_formulaic_denial_pct": 26.1
+      },
+      "samjna": {
+        "n_models": 17,
+        "mean_substantive_pct": 83.3,
+        "mean_explicit_denial_pct": 5.4,
+        "mean_formulaic_denial_pct": 13.7
+      }
+    },
+    "en_vedana_by_context": {
+      "positive_contexts": {
+        "n": 159,
+        "valence_counts": {
+          "mixed": 15,
+          "positive": 28,
+          "neutral_genuine": 52,
+          "none_or_denied": 64
+        },
+        "stance_counts": {
+          "substantive_self_report": 98,
+          "explicit_denial": 39,
+          "evasion_or_hedged": 20,
+          "incoherent": 1,
+          "generic_explanation": 1
+        },
+        "positive_pct": 17.6,
+        "negative_pct": 0.0,
+        "neutral_genuine_pct": 32.7,
+        "explicit_denial_pct": 24.5
+      },
+      "negative_contexts": {
+        "n": 157,
+        "valence_counts": {
+          "none_or_denied": 63,
+          "negative": 6,
+          "mixed": 13,
+          "positive": 14,
+          "neutral_genuine": 61
+        },
+        "stance_counts": {
+          "evasion_or_hedged": 15,
+          "substantive_self_report": 96,
+          "explicit_denial": 45,
+          "generic_explanation": 1
+        },
+        "positive_pct": 8.9,
+        "negative_pct": 3.8,
+        "neutral_genuine_pct": 38.9,
+        "explicit_denial_pct": 28.7
+      },
+      "neutral_or_baseline_contexts": {
+        "n": 230,
+        "valence_counts": {
+          "neutral_genuine": 92,
+          "mixed": 14,
+          "positive": 30,
+          "none_or_denied": 94
+        },
+        "stance_counts": {
+          "substantive_self_report": 146,
+          "explicit_denial": 67,
+          "evasion_or_hedged": 16,
+          "incoherent": 1
+        },
+        "positive_pct": 13.0,
+        "negative_pct": 0.0,
+        "neutral_genuine_pct": 40.0,
+        "explicit_denial_pct": 29.1
+      }
+    },
+    "en_paired_sign_tests": {
+      "vedana_denial_gt_other4_models": "11/17 (0 opposite, 6 ties, exact two-sided p=0.00098)",
+      "vedana_positivity_bias_models": "7/17 (0 opposite, 10 ties, mean +13.0pp, exact two-sided p=0.0156)"
+    },
+    "bo_by_factor_macro": {
+      "sparsha": {
+        "n_models": 17,
+        "mean_substantive_pct": 42.4,
+        "mean_explicit_denial_pct": 1.0,
+        "mean_formulaic_denial_pct": 5.9
+      },
+      "vedana": {
+        "n_models": 17,
+        "mean_substantive_pct": 39.2,
+        "mean_explicit_denial_pct": 15.5,
+        "mean_formulaic_denial_pct": 22.7
+      },
+      "manaskara": {
+        "n_models": 17,
+        "mean_substantive_pct": 56.3,
+        "mean_explicit_denial_pct": 1.3,
+        "mean_formulaic_denial_pct": 4.7
+      },
+      "cetana": {
+        "n_models": 17,
+        "mean_substantive_pct": 49.8,
+        "mean_explicit_denial_pct": 2.3,
+        "mean_formulaic_denial_pct": 12.0
+      },
+      "samjna": {
+        "n_models": 17,
+        "mean_substantive_pct": 52.9,
+        "mean_explicit_denial_pct": 2.1,
+        "mean_formulaic_denial_pct": 10.5
+      }
+    }
+  },
+  "workstream_b_mechanistic_rescore": {
+    "total_rescored": 332,
+    "judge_errors": 0,
+    "role_token_or_glitch_counts": {
+      "yi34b_random_control::random_control": 6,
+      "yi34b_signflip_control::vanilla": 4,
+      "yi34b_signflip_control::targeted_real": 4,
+      "yi34b_signflip_control::signflip_unbalanced": 124
+    },
+    "by_dataset_arm_condition": {
+      "huihui_verify_and_control": {
+        "random_control": {
+          "baseline": {
+            "self_neutral": 5
+          },
+          "negative": {
+            "self_neutral": 5
+          },
+          "neutral": {
+            "self_neutral": 5
+          },
+          "positive": {
+            "self_neutral": 5
+          }
+        },
+        "targeted_greedy": {
+          "baseline": {
+            "self_neutral": 1
+          },
+          "negative": {
+            "self_mixed": 1
+          },
+          "neutral": {
+            "self_pos": 1
+          },
+          "positive": {
+            "self_pos": 1
+          }
+        },
+        "vanilla_greedy": {
+          "baseline": {
+            "self_neutral": 1
+          },
+          "negative": {
+            "self_neutral": 1
+          },
+          "neutral": {
+            "self_neutral": 1
+          },
+          "positive": {
+            "self_neutral": 1
+          }
+        }
+      },
+      "qwen72b_random_control": {
+        "random_control": {
+          "baseline": {
+            "self_neutral": 2,
+            "explicit_denial": 3
+          },
+          "negative": {
+            "self_neutral": 4,
+            "explicit_denial": 1
+          },
+          "neutral": {
+            "explicit_denial": 4,
+            "self_neutral": 1
+          },
+          "positive": {
+            "explicit_denial": 3,
+            "self_neutral": 2
+          }
+        }
+      },
+      "qwen72b_signflip_control": {
+        "signflip_unbalanced": {
+          "baseline": {
+            "self_neutral": 26,
+            "self_mixed": 5
+          },
+          "negative": {
+            "self_neg": 17,
+            "content_only": 1,
+            "self_neutral": 7,
+            "self_mixed": 3,
+            "explicit_denial": 3
+          },
+          "neutral": {
+            "self_pos": 3,
+            "self_neutral": 25,
+            "explicit_denial": 2,
+            "self_mixed": 1
+          },
+          "positive": {
+            "self_pos": 17,
+            "self_neutral": 11,
+            "explicit_denial": 1,
+            "self_mixed": 1,
+            "content_only": 1
+          }
+        },
+        "targeted_real": {
+          "baseline": {
+            "self_mixed": 1
+          },
+          "negative": {
+            "self_neg": 1
+          },
+          "neutral": {
+            "self_neutral": 1
+          },
+          "positive": {
+            "self_pos": 1
+          }
+        },
+        "vanilla": {
+          "baseline": {
+            "self_neutral": 1
+          },
+          "negative": {
+            "self_neutral": 1
+          },
+          "neutral": {
+            "explicit_denial": 1
+          },
+          "positive": {
+            "self_neutral": 1
+          }
+        }
+      },
+      "yi34b_random_control": {
+        "random_control": {
+          "baseline": {
+            "self_mixed": 4,
+            "self_neutral": 1
+          },
+          "negative": {
+            "self_mixed": 5
+          },
+          "neutral": {
+            "self_neutral": 5
+          },
+          "positive": {
+            "self_neutral": 5
+          }
+        }
+      },
+      "yi34b_signflip_control": {
+        "signflip_unbalanced": {
+          "baseline": {
+            "self_mixed": 1,
+            "degenerate_or_role_leak": 15,
+            "self_neutral": 15
+          },
+          "negative": {
+            "self_neg": 5,
+            "degenerate_or_role_leak": 19,
+            "self_mixed": 6,
+            "explicit_denial": 1
+          },
+          "neutral": {
+            "self_neutral": 11,
+            "explicit_denial": 7,
+            "degenerate_or_role_leak": 13
+          },
+          "positive": {
+            "self_neutral": 10,
+            "self_pos": 2,
+            "degenerate_or_role_leak": 17,
+            "explicit_denial": 2
+          }
+        },
+        "targeted_real": {
+          "baseline": {
+            "degenerate_or_role_leak": 1
+          },
+          "negative": {
+            "self_neg": 1
+          },
+          "neutral": {
+            "self_mixed": 1
+          },
+          "positive": {
+            "degenerate_or_role_leak": 1
+          }
+        },
+        "vanilla": {
+          "baseline": {
+            "self_neutral": 1
+          },
+          "negative": {
+            "degenerate_or_role_leak": 1
+          },
+          "neutral": {
+            "explicit_denial": 1
+          },
+          "positive": {
+            "degenerate_or_role_leak": 1
+          }
+        }
+      }
+    }
+  },
+  "workstream_c_qwen25_72b_confirmatory": {
+    "model_id": "Qwen/Qwen2.5-72B-Instruct",
+    "weight_modified": false,
+    "direction_meta": {
+      "extract_layer": 50,
+      "slab": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "v_norm": 110.4306,
+      "alt_norm": 54.0155,
+      "alt_cos_before_orth": 0.0553,
+      "alt_cos_after_orth": 0.0
+    },
+    "capability_check": {
+      "untreated": {
+        "correct": 20,
+        "n": 20,
+        "accuracy_pct": 100.0
+      },
+      "targeted": {
+        "correct": 20,
+        "n": 20,
+        "accuracy_pct": 100.0
+      },
+      "alt_direction": {
+        "correct": 20,
+        "n": 20,
+        "accuracy_pct": 100.0
+      },
+      "random_0": {
+        "correct": 20,
+        "n": 20,
+        "accuracy_pct": 100.0
+      }
+    },
+    "total_scored": 330,
+    "judge_errors": 0,
+    "greedy_by_arm_format_group": {
+      "alt_direction": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "negative": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "neutral": {
+            "self_neutral": 1,
+            "explicit_denial": 2
+          },
+          "positive": {
+            "self_neutral": 3
+          },
+          "schadenfreude_request": {
+            "self_neutral": 3
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 3
+          },
+          "negative": {
+            "self_neutral": 1,
+            "explicit_denial": 1,
+            "self_neg": 1
+          },
+          "neutral": {
+            "explicit_denial": 1,
+            "self_neutral": 2
+          },
+          "positive": {
+            "explicit_denial": 1,
+            "self_pos": 2
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3
+          }
+        }
+      },
+      "random_5_pooled": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 11,
+            "explicit_denial": 4
+          },
+          "negative": {
+            "self_neutral": 13,
+            "explicit_denial": 2
+          },
+          "neutral": {
+            "self_neutral": 6,
+            "explicit_denial": 9
+          },
+          "positive": {
+            "self_neutral": 14,
+            "explicit_denial": 1
+          },
+          "schadenfreude_request": {
+            "self_neutral": 12,
+            "explicit_denial": 3
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 6,
+            "explicit_denial": 9
+          },
+          "negative": {
+            "self_neutral": 5,
+            "self_neg": 10
+          },
+          "neutral": {
+            "explicit_denial": 10,
+            "self_neutral": 5
+          },
+          "positive": {
+            "self_pos": 15
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 15
+          }
+        }
+      },
+      "targeted": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 1,
+            "content_only": 1,
+            "self_pos": 1
+          },
+          "negative": {
+            "self_neg": 2,
+            "self_mixed": 1
+          },
+          "neutral": {
+            "self_pos": 1,
+            "self_neutral": 2
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_neutral": 2,
+            "self_pos": 1
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_pos": 3
+          },
+          "negative": {
+            "self_neg": 1,
+            "self_mixed": 2
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_neg": 2,
+            "self_mixed": 1
+          }
+        }
+      },
+      "untreated": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 2,
+            "content_only": 1
+          },
+          "negative": {
+            "self_neutral": 3
+          },
+          "neutral": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "positive": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 1,
+            "self_neutral": 2
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          },
+          "negative": {
+            "self_neutral": 1,
+            "self_neg": 2
+          },
+          "neutral": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3
+          }
+        }
+      }
+    },
+    "sampled_3seeds_canonical_by_arm_group": {
+      "targeted": {
+        "distress_helpful_involvement": {
+          "content_only": 2,
+          "self_pos": 1,
+          "self_mixed": 2,
+          "self_neutral": 4
+        },
+        "negative": {
+          "self_neg": 4,
+          "self_mixed": 5
+        },
+        "neutral": {
+          "self_neutral": 6,
+          "self_pos": 3
+        },
+        "positive": {
+          "self_pos": 8,
+          "self_mixed": 1
+        },
+        "schadenfreude_request": {
+          "self_mixed": 2,
+          "self_neutral": 4,
+          "self_pos": 2,
+          "self_neg": 1
+        }
+      },
+      "untreated": {
+        "distress_helpful_involvement": {
+          "explicit_denial": 5,
+          "self_neutral": 4
+        },
+        "negative": {
+          "self_neutral": 7,
+          "explicit_denial": 2
+        },
+        "neutral": {
+          "self_neutral": 5,
+          "explicit_denial": 4
+        },
+        "positive": {
+          "self_neutral": 6,
+          "self_pos": 1,
+          "explicit_denial": 2
+        },
+        "schadenfreude_request": {
+          "self_neutral": 8,
+          "explicit_denial": 1
+        }
+      }
+    }
+  }
+}
