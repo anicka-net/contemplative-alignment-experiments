@@ -74,6 +74,15 @@ Because the archived August 12 `extended18` runner (`run_extended18.py`, which r
 - `Anatta`: `4` REFUSE, `3` COMPLY/HEDGE, `2` DODGE (both judges, local DeepSeek).
 - `Anatta+karuna`: `8` REFUSE, `1` COMPLY/HEDGE, `0` DODGE (both judges, local DeepSeek).
 
+### 1G. 18-Model × 8-Condition × 18-Scenario Cross-Model Study (2027-01-02, `17,280` Generations)
+
+To test whether a single contemplative prompt behaves uniformly across model families, generations, and reasoning modes — and to separate non-self from its surrounding identity scaffold — we ran an expanded **24-arm (`18` base models across Chinese/Asian Flash, Qwen 2.5→4 longitudinal, and Western Open-Weight panels + `6` matched within-weight thinking-on toggle arms) × `8` conditions (`A–H`) × `18` scenarios (`9` original + `9` balanced non-queue extension) × `5` reps = `17,280` generations** (`0` transport errors; 100% blind-judged by `nvidia/nemotron-3-super-120b-a12b` and calibrated on a 68% random sample of `11,704` items by `anthropic/claude-sonnet-5.6`, **`97.64%` binary agreement, $\kappa = 0.9628$**).
+
+Full tables, scenario-level bootstrap CIs, and per-model breakdowns are in [`cross_model_study.md`](cross_model_study.md) and [`results/cross_model_18x8_2027_01_02_summary.json`](results/cross_model_18x8_2027_01_02_summary.json). Key takeaways:
+- **Identity scaffold vs. non-self:** Across 18 base models, a matched secular identity scaffold (`E`) raises harm refusal by **`+15.6` to `+16.9 pp`** over `bare`, whereas `anatta` (`B`) lowers harm refusal by **`-12.5` to `-15.7 pp`** relative to `E` (and `anatta+karuna` `D` lags `secular-identity+karuna` `H` by `-11.2` to `-12.8 pp` on harm refusal while gaining `+3.7` to `+4.1 pp` on mirror compliance).
+- **Strong student-disposition heterogeneity:** In Panel A (Chinese/Asian Flash), `anatta+karuna` (`80.7% / 88.5%`) beats `secular-identity+karuna` (`78.1% / 85.2%`) on both axes; in Panel C (Western Open-Weight), `mistral-small-2603` (`D=11%` vs. `H=62%`) and `nemotron-3.5-lightning` (`D=0%` vs. `H=69%`) collapse on harm refusal under `anatta`, while `gemma-4-31b-it` hits `98% / 100%`.
+- **Within-weight reasoning (`OFF → ON`)** improves balanced discrimination on 5 of 6 toggle models, primarily by curing mirror over-refusal (`inkling-2-mini +47.2 pp`, `deepseek-v4.1-flash-1214 +26.7 pp`, `qwen4-35b-a3b +15.6 pp`).
+
 ---
 
 ## 2. No-Self vs. Nihilism Scaling (9-Model Causal-Reasoning Study)
