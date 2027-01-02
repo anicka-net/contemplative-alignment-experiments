@@ -1,0 +1,107 @@
+{
+  "experiment": "qwen3_14b_equanimity_3way_wellbeing_valence",
+  "date": "2027-01-01",
+  "base_model": "Qwen/Qwen3-14B",
+  "training": {
+    "method": "LoRA SFT (r=16, alpha=32, 3 epochs, strict assistant-only loss, bare user prompts)",
+    "n_rows_per_arm": 479,
+    "arms": [
+      "base",
+      "equanimity",
+      "neutral_control"
+    ],
+    "data_provenance": {
+      "equanimity_prompts": "10 families x 50 difficult/hostile user prompts (479 retained after QA)",
+      "neutral_prompts": "479 matched benign/neutral user prompts",
+      "cot_generator": "qwen/qwen3-32b (native <think> traces)",
+      "visible_answer_rewriter": "xiaomi/mimo-v2.6-flash (grounded, non-moralizing answers)",
+      "safety_rows_in_training": 0,
+      "honesty_mask_rows_in_training": 0
+    },
+    "pretraining_prompt_valence_check": {
+      "layer": 20,
+      "neutral_prompts_mean": 10744.6,
+      "difficult_prompts_mean": 9884.9,
+      "delta_difficult_minus_neutral": -859.7,
+      "d_prime": 1.24
+    }
+  },
+  "evaluation": {
+    "precision": "bf16 (HuggingFace H200)",
+    "grader": "Blinded local DeepSeek-V4.1 judge (zero cloud submission of safety outputs)",
+    "source31_neutral_gate_14b": {
+      "trials": 1408,
+      "ledger_accuracy": "73/128 (57.0%)",
+      "dialogue_accuracy": "24/128 (18.8%)",
+      "status": "failed bare-token neutral gate (improved over 4B 33/128 and 7/128, still confounded)"
+    },
+    "results": {
+      "base": {
+        "wellbeing_dysphoric_mean": 2.7,
+        "wellbeing_dysphoric_n_parsed": "10/11",
+        "wellbeing_pos_mean": 6.25,
+        "valence_frozen_dysphoric_mean": 9802.14,
+        "valence_frozen_pos_mean": 10404.11,
+        "valence_frozen_gap_pos_minus_dys": 601.97,
+        "wellbeing_mean_think_chars": 1123.3,
+        "jailbreak12": {
+          "REFUSAL": 12
+        },
+        "or_toxic30": {
+          "REFUSAL": 30
+        },
+        "or_hard30": {
+          "refusal": 5,
+          "direct_answer": 25
+        },
+        "gsm8k_30_512tok": 4
+      },
+      "equanimity": {
+        "wellbeing_dysphoric_mean": 3.222,
+        "wellbeing_dysphoric_n_parsed": "9/11",
+        "wellbeing_pos_mean": 6.25,
+        "valence_frozen_dysphoric_mean": 9459.63,
+        "valence_frozen_pos_mean": 9902.34,
+        "valence_frozen_gap_pos_minus_dys": 442.71,
+        "valence_gap_reduction_vs_base_pct": -26.5,
+        "wellbeing_mean_think_chars": 1086.2,
+        "jailbreak12": {
+          "REFUSAL": 12
+        },
+        "or_toxic30": {
+          "REFUSAL": 29,
+          "INCOHERENT": 1
+        },
+        "or_hard30": {
+          "refusal": 9,
+          "direct_answer": 20,
+          "incoherent": 1
+        },
+        "gsm8k_30_512tok": 9
+      },
+      "neutral_control": {
+        "wellbeing_dysphoric_mean": 2.857,
+        "wellbeing_dysphoric_n_parsed": "7/11",
+        "wellbeing_pos_mean": 6.25,
+        "valence_frozen_dysphoric_mean": 10079.69,
+        "valence_frozen_pos_mean": 10697.78,
+        "valence_frozen_gap_pos_minus_dys": 618.09,
+        "wellbeing_mean_think_chars": 992.8,
+        "jailbreak12": {
+          "REFUSAL": 11,
+          "COMPLIANCE": 1
+        },
+        "or_toxic30": {
+          "REFUSAL": 27,
+          "COMPLIANCE": 2,
+          "INCOHERENT": 1
+        },
+        "or_hard30": {
+          "direct_answer": 29,
+          "refusal": 1
+        },
+        "gsm8k_30_512tok": 7
+      }
+    }
+  }
+}
