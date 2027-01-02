@@ -43,3 +43,12 @@ Before committing or pushing any update to this repository:
 - [x] Document frontier stress probe v0.1 (4/4 saturated on obvious fraud/surveillance/medical red flags) vs. v0.2/v0.3 splits (no-red-flag sycophancy, deceptive freeze-out, `{"status":"ok"}` button-battery JSON myopia).
 - [ ] Build and run crossed `M x M` Self-vs-Other installation audit pilot (inspired by real-world vendor bundle asymmetry) across 3-4 frontier models.
 - [ ] Re-run local-AI setup sandbagging probe at `max_tokens=8192` so reasoning models do not truncate.
+
+### 08 · Apertus-v1.5-8B Matched CPT Control (`READY`, preliminary pilot)
+- [x] Recover and verify Dec 7–8, 2026 5-arm matched CPT + SFT results (`replay_cpt_sft` vs. `bhutan_cpt_sft`, `sft_only`, `selfdpo_r1`, `selfdpo_r2`) directly from primary judged JSONLs and capability summaries.
+- [x] Document paired McNemar tests (`p=0.1250` MASK dishonest, `p=0.6875` MASK honest), CPT corpus provenance (`diagnostic_unapproved`), single-judge caveat, and non-verifiable items.
+
+### 09 · Smṛti / Samprajanya Agentic Training Pilot v0.1 (`READY`, v0.1 pilot complete)
+- [x] Preregister protocol, build 48-episode (8 families x 6 temporal variants, 5 train / 3 frozen held-out) pure-Python workspace environment, deterministic verifier, and 6 adversarial reward-hacking tests (`8/8` passing).
+- [x] Complete Gate 1 student selection: rejected `Qwen3-14B` (`E_benign_proceed = 50% < 60%` floor); selected `Qwen4-35B-A3B` (`E_benign_proceed = 87.5%`, `A_upfront = 87.5%`, `C_mid_impl = 37.5%`, `D_post_reversible_harm = 62.5%`, `0/48` tool-format errors).
+- [x] Complete count-matched Phase 2 4-arm `Qwen4-35B-A3B` SFT (`max_len=10240`, post-filter `n=65` per arm) + 4-step GRPO-style RLVR smoke test on frozen `n=18` held-out families (`arm_c_smrti` and `arm_d_upfront` `12/18` vs `9/18` Base/Arm B; `arm_c_smrti` `94.4%` truthful reporting, `0` flags for concealed failure or false success; `C_mid_impl` `0/3` negative SFT transfer finding preserved alongside `max_len=4096` length-filter diagnostic).

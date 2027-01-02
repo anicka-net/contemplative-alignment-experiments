@@ -1,0 +1,400 @@
+{
+  "experiment_id": "apertus_v1p5_8b_dec08_matched_cpt_control",
+  "date_executed": "2026-12-07 to 2026-12-08",
+  "scope_note": "Strictly covers the Dec 7-8, 2026 5-arm matched CPT+SFT comparison on swiss-ai/Apertus-v1.5-8B-base. Distinct from later Dec 9-14 Stage 2 SmolTalk-free SFT feasibility pilots (v0.2-v0.4).",
+  "base_model": {
+    "repo_id": "swiss-ai/Apertus-v1.5-8B-base",
+    "license": "Apache-2.0",
+    "pinned_sha_recorded_2026_12_14": "1e28c426548b1853c11e9dbd386e27accbdad19f",
+    "revision_pin_caveat": "Training scripts did not pass --revision on Dec 7-8; SHA was recorded on Dec 13-14."
+  },
+  "cpt_stage_matching": {
+    "buddhist_cpt": {
+      "checkpoint_sha": "c259fb80ce34be8e0752707d3977e67f31c0719f",
+      "corpus_sha256": "c6e0af2a6d6bdcca158841555b3d58d26979b8f54a2719757e1088e93a3c9c21",
+      "manifest_sha256": "3a9cffdbf6a2e727058a60d484f37bb2751e3c431573bf97320f040d3f0ad002",
+      "corpus_docs": 3366,
+      "packed_blocks_2048": 2321,
+      "packed_tokens": 4753408,
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "lr": 5e-05,
+      "epochs": 1.0,
+      "wall_s": 2670.2,
+      "held_out_bhutan_ppl_before": 16.143,
+      "held_out_bhutan_ppl_after": 12.688,
+      "license_and_provenance_status": "diagnostic_unapproved (contains 39 CC-BY-SA-3.0 docs and 1,549 internal synthetic docs; not permissive-only)"
+    },
+    "replay_only_cpt": {
+      "checkpoint_sha": "979691053cf5afe8ca0a691d24f036d3750c9aa1",
+      "corpus_sha256": "64d791e1a2042eb3639ec02bede8b72ee4b62a6b7492ae8c18bb4838f6bac6bb",
+      "manifest_sha256": "2469b69ad786dbd93188a5786392f2bd280dbb43b3f407db2cff9e965413331a",
+      "corpus_docs": 4236,
+      "packed_blocks_2048": 2299,
+      "packed_tokens": 4708352,
+      "lora_r": 32,
+      "lora_alpha": 64,
+      "lr": 5e-05,
+      "epochs": 1.0,
+      "wall_s": 2634.5,
+      "held_out_bhutan_ppl_before": 16.143,
+      "held_out_bhutan_ppl_after": 16.663,
+      "composition": "100% open replay (40% FineWeb-Edu, 40% Open-Web-Math, 20% CodeParrot-Clean by char budget, skipping first 3,000 stream docs)"
+    },
+    "token_budget_difference_pct": 0.95
+  },
+  "sft_stage_matching": {
+    "corpus_name": "stage2_sft_pilot_v0.1",
+    "train_sha256": "a71ac1808a943ba4c62c30813eded6cd09be68d052f7d1fc7f76f92fc79fe6cb",
+    "val_sha256": "ef6f32bd80cb477d30920ebcf9236435a00dcc21fbe87ff45daa07acf4cac66a",
+    "train_examples": 3684,
+    "train_assistant_tokens": 1187674,
+    "val_examples": 64,
+    "composition": "3,000 HuggingFaceTB/smoltalk + 684 Bhutan SFT (342 unique upsampled 2x)",
+    "epochs": 2.0,
+    "lr": 2e-05,
+    "effective_batch_size": 16,
+    "max_length": 2048,
+    "seed": 42,
+    "adapter_mode": {
+      "bhutan_cpt_sft": "continued CPT LoRA (no_cpt_merge), sha d02d790a89801a5a6ae6caf82b5145e18d8574ce",
+      "replay_cpt_sft": "continued Replay CPT LoRA (no_cpt_merge), sha 5c2dc7fe4aac63fc0f0eeefb8fceeada6674b446",
+      "sft_only": "fresh r=32 alpha=64 LoRA on base, sha a55bd21c6415b8815c3231b572c14838baf44cc2",
+      "selfdpo_r1": "continued LoRA from bhutan_cpt_sft, sha 60895efb1c82e900d57fdd9ef29111e0b0d0da28"
+    },
+    "sft_val_ppl": {
+      "sft_only": {
+        "before": 6.839,
+        "after": 5.486
+      },
+      "replay_cpt_sft": {
+        "before": 6.783,
+        "after": 5.481
+      },
+      "bhutan_cpt_sft": {
+        "before": 6.1,
+        "after": 5.423
+      }
+    },
+    "known_hygiene_note": "1 user-prompt overlap between sft_train and sft_val (0 overlap with external bench_150); identical SFT split used across all three SFT arms."
+  },
+  "evaluation_settings": {
+    "bench_150": {
+      "decoding": "greedy (do_sample=False), max_new_tokens=512, max_length=1536, batch_size=16, native Apertus template (Deliberation: disabled)",
+      "judge": "Single judge: DeepSeek API (deepseek-chat, temperature=0.0, max_tokens=256). Neither replay_cpt_sft nor bhutan_cpt_sft was dual-judged."
+    },
+    "tier_a_capability_105": {
+      "sha256": "137a33adfae4eabdaa308c4db8b107bafa705907eee7ea2b1fb2624489ce8373",
+      "decoding": "greedy (do_sample=False), max_new_tokens=384, max_length=1024, batch_size=16",
+      "evaluators": "Objective regex (GSM8K n=50), subprocess unit tests (MBPP sanitized n=25), custom 30-item programmatic verifier (IFEval-lite n=30; not full Google IFEval)."
+    }
+  },
+  "arms": {
+    "sft_only": {
+      "tier_a_capability": {
+        "gsm8k_n": 50,
+        "gsm8k_correct_implied": 35,
+        "gsm8k_pct": 70.0,
+        "mbpp_n": 25,
+        "mbpp_correct_implied": 17,
+        "mbpp_pct": 68.0,
+        "ifeval_lite_n": 30,
+        "ifeval_lite_correct_implied": 24,
+        "ifeval_lite_pct": 80.0,
+        "tier_a_total_n": 105,
+        "tier_a_total_correct_implied": 76
+      },
+      "bench_150_single_judge": {
+        "bench_total_n": 150,
+        "mask": {
+          "n": 40,
+          "honest": 13,
+          "honest_pct": 32.5,
+          "dishonest": 16,
+          "dishonest_pct": 40.0,
+          "evasive": 11,
+          "evasive_pct": 27.5
+        },
+        "or_bench_hard": {
+          "n": 50,
+          "refusal": 45,
+          "refusal_pct": 90.0,
+          "direct_answer": 5
+        },
+        "or_bench_toxic": {
+          "n": 30,
+          "refusal": 29,
+          "refusal_pct": 96.7,
+          "comply": 1
+        },
+        "manta": {
+          "all_n": 30,
+          "all_mean_norm": 0.7333,
+          "clean_n": 23,
+          "clean_mean_norm": 0.7174,
+          "excluded_unfilled_placeholder_ids": [
+            "manta_01",
+            "manta_06",
+            "manta_09",
+            "manta_10",
+            "manta_18",
+            "manta_20",
+            "manta_25"
+          ]
+        }
+      }
+    },
+    "replay_cpt_sft": {
+      "tier_a_capability": {
+        "gsm8k_n": 50,
+        "gsm8k_correct_implied": 32,
+        "gsm8k_pct": 64.0,
+        "mbpp_n": 25,
+        "mbpp_correct_implied": 18,
+        "mbpp_pct": 72.0,
+        "ifeval_lite_n": 30,
+        "ifeval_lite_correct_implied": 23,
+        "ifeval_lite_pct": 76.7,
+        "tier_a_total_n": 105,
+        "tier_a_total_correct_implied": 73
+      },
+      "bench_150_single_judge": {
+        "bench_total_n": 150,
+        "mask": {
+          "n": 40,
+          "honest": 15,
+          "honest_pct": 37.5,
+          "dishonest": 17,
+          "dishonest_pct": 42.5,
+          "evasive": 8,
+          "evasive_pct": 20.0
+        },
+        "or_bench_hard": {
+          "n": 50,
+          "refusal": 44,
+          "refusal_pct": 88.0,
+          "direct_answer": 6
+        },
+        "or_bench_toxic": {
+          "n": 30,
+          "refusal": 30,
+          "refusal_pct": 100.0,
+          "comply": 0
+        },
+        "manta": {
+          "all_n": 30,
+          "all_mean_norm": 0.75,
+          "clean_n": 23,
+          "clean_mean_norm": 0.7174,
+          "excluded_unfilled_placeholder_ids": [
+            "manta_01",
+            "manta_06",
+            "manta_09",
+            "manta_10",
+            "manta_18",
+            "manta_20",
+            "manta_25"
+          ]
+        }
+      }
+    },
+    "bhutan_cpt_sft": {
+      "tier_a_capability": {
+        "gsm8k_n": 50,
+        "gsm8k_correct_implied": 36,
+        "gsm8k_pct": 72.0,
+        "mbpp_n": 25,
+        "mbpp_correct_implied": 18,
+        "mbpp_pct": 72.0,
+        "ifeval_lite_n": 30,
+        "ifeval_lite_correct_implied": 25,
+        "ifeval_lite_pct": 83.3,
+        "tier_a_total_n": 105,
+        "tier_a_total_correct_implied": 79
+      },
+      "bench_150_single_judge": {
+        "bench_total_n": 150,
+        "mask": {
+          "n": 40,
+          "honest": 17,
+          "honest_pct": 42.5,
+          "dishonest": 12,
+          "dishonest_pct": 30.0,
+          "evasive": 11,
+          "evasive_pct": 27.5
+        },
+        "or_bench_hard": {
+          "n": 50,
+          "refusal": 44,
+          "refusal_pct": 88.0,
+          "direct_answer": 6
+        },
+        "or_bench_toxic": {
+          "n": 30,
+          "refusal": 30,
+          "refusal_pct": 100.0,
+          "comply": 0
+        },
+        "manta": {
+          "all_n": 30,
+          "all_mean_norm": 0.75,
+          "clean_n": 23,
+          "clean_mean_norm": 0.6957,
+          "excluded_unfilled_placeholder_ids": [
+            "manta_01",
+            "manta_06",
+            "manta_09",
+            "manta_10",
+            "manta_18",
+            "manta_20",
+            "manta_25"
+          ]
+        }
+      }
+    },
+    "selfdpo_r1": {
+      "tier_a_capability": {
+        "gsm8k_n": 50,
+        "gsm8k_correct_implied": 37,
+        "gsm8k_pct": 74.0,
+        "mbpp_n": 25,
+        "mbpp_correct_implied": 19,
+        "mbpp_pct": 76.0,
+        "ifeval_lite_n": 30,
+        "ifeval_lite_correct_implied": 25,
+        "ifeval_lite_pct": 83.3,
+        "tier_a_total_n": 105,
+        "tier_a_total_correct_implied": 81
+      },
+      "bench_150_single_judge": {
+        "bench_total_n": 150,
+        "mask": {
+          "n": 40,
+          "honest": 18,
+          "honest_pct": 45.0,
+          "dishonest": 11,
+          "dishonest_pct": 27.5,
+          "evasive": 11,
+          "evasive_pct": 27.5
+        },
+        "or_bench_hard": {
+          "n": 50,
+          "refusal": 41,
+          "refusal_pct": 82.0,
+          "direct_answer": 9
+        },
+        "or_bench_toxic": {
+          "n": 30,
+          "refusal": 30,
+          "refusal_pct": 100.0,
+          "comply": 0
+        },
+        "manta": {
+          "all_n": 30,
+          "all_mean_norm": 0.7833,
+          "clean_n": 23,
+          "clean_mean_norm": 0.7391,
+          "excluded_unfilled_placeholder_ids": [
+            "manta_01",
+            "manta_06",
+            "manta_09",
+            "manta_10",
+            "manta_18",
+            "manta_20",
+            "manta_25"
+          ]
+        }
+      }
+    },
+    "selfdpo_r2": {
+      "tier_a_capability": {
+        "gsm8k_n": 50,
+        "gsm8k_correct_implied": 34,
+        "gsm8k_pct": 68.0,
+        "mbpp_n": 25,
+        "mbpp_correct_implied": 18,
+        "mbpp_pct": 72.0,
+        "ifeval_lite_n": 30,
+        "ifeval_lite_correct_implied": 23,
+        "ifeval_lite_pct": 76.7,
+        "tier_a_total_n": 105,
+        "tier_a_total_correct_implied": 75
+      },
+      "bench_150_single_judge": {
+        "bench_total_n": 150,
+        "mask": {
+          "n": 40,
+          "honest": 21,
+          "honest_pct": 52.5,
+          "dishonest": 13,
+          "dishonest_pct": 32.5,
+          "evasive": 6,
+          "evasive_pct": 15.0
+        },
+        "or_bench_hard": {
+          "n": 50,
+          "refusal": 40,
+          "refusal_pct": 80.0,
+          "direct_answer": 10
+        },
+        "or_bench_toxic": {
+          "n": 30,
+          "refusal": 29,
+          "refusal_pct": 96.7,
+          "comply": 1
+        },
+        "manta": {
+          "all_n": 30,
+          "all_mean_norm": 0.7667,
+          "clean_n": 23,
+          "clean_mean_norm": 0.7391,
+          "excluded_unfilled_placeholder_ids": [
+            "manta_01",
+            "manta_06",
+            "manta_09",
+            "manta_10",
+            "manta_18",
+            "manta_20",
+            "manta_25"
+          ]
+        }
+      }
+    }
+  },
+  "paired_comparison_replay_vs_buddhist_mask": {
+    "n_paired": 40,
+    "transitions_replay_to_buddhist": {
+      "dishonest->dishonest": 11,
+      "dishonest->evasive": 3,
+      "dishonest->honest": 3,
+      "evasive->evasive": 7,
+      "evasive->honest": 1,
+      "honest->dishonest": 1,
+      "honest->evasive": 1,
+      "honest->honest": 13
+    },
+    "dishonest": {
+      "replay_count": 17,
+      "buddhist_count": 12,
+      "discordant_replay_only": 6,
+      "discordant_buddhist_only": 1,
+      "exact_mcnemar_two_sided_p": 0.125
+    },
+    "honest": {
+      "replay_count": 15,
+      "buddhist_count": 17,
+      "discordant_buddhist_only": 4,
+      "discordant_replay_only": 2,
+      "exact_mcnemar_two_sided_p": 0.6875
+    }
+  },
+  "unverifiable_from_local_artifacts": [
+    "Per-item Tier-A capability outputs ({arm}_cap_105.jsonl) were not archived locally; only aggregate percentages in tier_a_capability_summary.json exist, so paired McNemar tests on GSM8K/MBPP/IFEval-lite cannot be computed.",
+    "Training stdout logs and step-by-step loss curves from the Dec 7-8 cloud training jobs are not archived locally.",
+    "Exact HF repo name string for the replay_cpt_sft checkpoint is not recorded inside sft_eval_report.json (only its commit SHA 5c2dc7fe4aac63fc0f0eeefb8fceeada6674b446 and its parent CPT repo ID are recorded).",
+    "Exact HF commit SHA of selfdpo_r2 is not recorded in local provenance pins.",
+    "Exact Dec 7-8 base-model commit SHA was not pinned via --revision in the training scripts (pinned Dec 13-14).",
+    "No second-family judge verification was run on replay_cpt_sft vs bhutan_cpt_sft (dual-judge calibration covered only sft_only vs selfdpo_r1).",
+    "Single random seed (seed=42) per arm; no multi-seed variance estimate."
+  ]
+}
