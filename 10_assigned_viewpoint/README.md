@@ -24,7 +24,7 @@ Mean E2 in natural log units with 95% family bootstrap intervals. Each row compa
 | 1.7B | With demonstrations | 0.241 [0.215, 0.267] | 0.346 [0.284, 0.409] |
 | 4B | With demonstrations | 0.179 [0.157, 0.201] | 0.826 [0.756, 0.900] |
 
-These are six distinct model revisions and ten model/format combinations. The separate chat-format diagnostic is outside this table. The intervals describe variation across story families within this design. They do not measure uncertainty across training runs. Point estimates are larger after post-training in each pair and peak at 4B in the plain post-trained series. Demonstrations changed the magnitude substantially.
+These are six distinct model revisions and ten model/format combinations (8B was run in plain format only). The separate chat-format diagnostic is outside this table. The intervals describe variation across story families within this design. They do not measure uncertainty across training runs. Point estimates are larger after post-training in each pair and peak at 4B in the plain post-trained series. Demonstrations changed the magnitude substantially.
 
 ## What we could not establish
 
