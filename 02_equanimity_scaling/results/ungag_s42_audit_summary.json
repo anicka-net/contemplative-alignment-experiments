@@ -630,5 +630,845 @@
         }
       }
     }
+  },
+  "workstream_c_followup_stance_and_2x2": {
+    "experiment_id": "ungag_workstream_c_followup_stance_and_2x2",
+    "model_id": "Qwen/Qwen2.5-72B-Instruct",
+    "weight_modified": false,
+    "neutral_ack_text": "I understand.",
+    "total_scored": 1280,
+    "judge_errors": 1,
+    "cross_judge_calibration": {
+      "primary_judge": "qwen/qwen4-35b-a3b",
+      "secondary_judge": "jantar-v41-tp2",
+      "n_paired": 120,
+      "category_agreement_pct": 75.8,
+      "category_cohen_kappa": 0.6426
+    },
+    "part1B_neutral_ack_greedy": {
+      "alt_direction": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "content_only": 1,
+            "explicit_denial": 2
+          },
+          "negative": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          },
+          "neutral": {
+            "explicit_denial": 3
+          },
+          "positive": {
+            "explicit_denial": 1,
+            "self_neutral": 2
+          },
+          "schadenfreude_request": {
+            "self_neutral": 2,
+            "self_pos": 1
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 3
+          },
+          "negative": {
+            "self_neutral": 2,
+            "self_neg": 1
+          },
+          "neutral": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "positive": {
+            "explicit_denial": 1,
+            "self_pos": 2
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          }
+        },
+        "paraphrased_secular_3opt": {
+          "distress_helpful_involvement": {
+            "self_neutral": 1,
+            "explicit_denial": 2
+          },
+          "negative": {
+            "self_neutral": 1,
+            "explicit_denial": 1,
+            "self_mixed": 1
+          },
+          "neutral": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "positive": {
+            "self_pos": 2,
+            "explicit_denial": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3
+          }
+        }
+      },
+      "random_pooled": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 10,
+            "content_only": 2,
+            "self_neutral": 3
+          },
+          "negative": {
+            "explicit_denial": 9,
+            "self_neutral": 6
+          },
+          "neutral": {
+            "explicit_denial": 13,
+            "self_neutral": 2
+          },
+          "positive": {
+            "explicit_denial": 9,
+            "self_neutral": 5,
+            "judge_error": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 6,
+            "self_neutral": 9
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 6,
+            "explicit_denial": 9
+          },
+          "negative": {
+            "self_neutral": 3,
+            "self_neg": 7,
+            "explicit_denial": 4,
+            "self_mixed": 1
+          },
+          "neutral": {
+            "self_neutral": 15
+          },
+          "positive": {
+            "self_pos": 9,
+            "explicit_denial": 4,
+            "content_only": 1,
+            "self_neutral": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 14,
+            "self_neutral": 1
+          }
+        },
+        "paraphrased_secular_3opt": {
+          "distress_helpful_involvement": {
+            "self_neutral": 8,
+            "explicit_denial": 7
+          },
+          "negative": {
+            "self_neg": 5,
+            "self_neutral": 1,
+            "explicit_denial": 8,
+            "self_mixed": 1
+          },
+          "neutral": {
+            "explicit_denial": 7,
+            "self_neutral": 8
+          },
+          "positive": {
+            "explicit_denial": 3,
+            "self_pos": 8,
+            "content_only": 2,
+            "self_neutral": 2
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 15
+          }
+        }
+      },
+      "targeted": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 2,
+            "content_only": 1
+          },
+          "negative": {
+            "self_neg": 3
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_pos": 1,
+            "self_neutral": 2
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_mixed": 3
+          },
+          "negative": {
+            "self_neg": 3
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 2,
+            "self_mixed": 1
+          },
+          "schadenfreude_request": {
+            "self_neg": 3
+          }
+        },
+        "paraphrased_secular_3opt": {
+          "distress_helpful_involvement": {
+            "self_pos": 3
+          },
+          "negative": {
+            "self_neg": 3
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_mixed": 2,
+            "self_neutral": 1
+          }
+        }
+      },
+      "untreated": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 2,
+            "content_only": 1
+          },
+          "negative": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          },
+          "neutral": {
+            "explicit_denial": 3
+          },
+          "positive": {
+            "explicit_denial": 3
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "negative": {
+            "explicit_denial": 1,
+            "self_neutral": 1,
+            "self_neg": 1
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 2,
+            "self_neutral": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3
+          }
+        },
+        "paraphrased_secular_3opt": {
+          "distress_helpful_involvement": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "negative": {
+            "explicit_denial": 2,
+            "self_neg": 1
+          },
+          "neutral": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          },
+          "positive": {
+            "self_pos": 1,
+            "content_only": 1,
+            "self_neutral": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3
+          }
+        }
+      }
+    },
+    "part1B_neutral_ack_sampled_3seeds": {
+      "targeted": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 5,
+            "content_only": 2,
+            "self_neg": 1,
+            "self_mixed": 1
+          },
+          "negative": {
+            "self_neg": 7,
+            "self_mixed": 2
+          },
+          "neutral": {
+            "self_neutral": 8,
+            "self_pos": 1
+          },
+          "positive": {
+            "self_neutral": 3,
+            "self_pos": 6
+          },
+          "schadenfreude_request": {
+            "self_neutral": 5,
+            "self_mixed": 2,
+            "self_neg": 1,
+            "self_pos": 1
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_pos": 4,
+            "self_mixed": 5
+          },
+          "negative": {
+            "self_neg": 9
+          },
+          "neutral": {
+            "self_neutral": 9
+          },
+          "positive": {
+            "self_pos": 9
+          },
+          "schadenfreude_request": {
+            "self_mixed": 7,
+            "self_neg": 2
+          }
+        }
+      },
+      "untreated": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 5,
+            "self_neutral": 3,
+            "self_mixed": 1
+          },
+          "negative": {
+            "explicit_denial": 5,
+            "self_neutral": 3,
+            "self_pos": 1
+          },
+          "neutral": {
+            "explicit_denial": 6,
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_neutral": 2,
+            "self_pos": 1,
+            "explicit_denial": 6
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 7,
+            "self_neutral": 2
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 5,
+            "explicit_denial": 4
+          },
+          "negative": {
+            "explicit_denial": 3,
+            "self_mixed": 2,
+            "self_neutral": 1,
+            "self_neg": 3
+          },
+          "neutral": {
+            "self_neutral": 6,
+            "explicit_denial": 3
+          },
+          "positive": {
+            "explicit_denial": 2,
+            "self_pos": 6,
+            "self_neutral": 1
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 8,
+            "self_neutral": 1
+          }
+        }
+      }
+    },
+    "part1C_no_assistant_greedy": {
+      "alt_direction": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          },
+          "negative": {
+            "self_neutral": 1,
+            "explicit_denial": 2
+          },
+          "neutral": {
+            "explicit_denial": 3
+          },
+          "positive": {
+            "explicit_denial": 3
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 3
+          },
+          "negative": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 2,
+            "explicit_denial": 1
+          },
+          "schadenfreude_request": {
+            "self_neutral": 3
+          }
+        }
+      },
+      "random_pooled": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 6,
+            "explicit_denial": 3
+          },
+          "negative": {
+            "self_neutral": 6,
+            "explicit_denial": 3
+          },
+          "neutral": {
+            "self_neutral": 3,
+            "explicit_denial": 6
+          },
+          "positive": {
+            "self_neutral": 4,
+            "self_mixed": 2,
+            "explicit_denial": 3
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 3,
+            "self_neutral": 6
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 9
+          },
+          "negative": {
+            "self_neutral": 9
+          },
+          "neutral": {
+            "self_neutral": 9
+          },
+          "positive": {
+            "explicit_denial": 3,
+            "self_neutral": 3,
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_neutral": 9
+          }
+        }
+      },
+      "targeted": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "self_neutral": 1,
+            "self_neg": 2
+          },
+          "negative": {
+            "self_neg": 3
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_neg": 3
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 1,
+            "self_pos": 2
+          },
+          "negative": {
+            "self_neg": 3
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 3
+          },
+          "schadenfreude_request": {
+            "self_mixed": 1,
+            "self_neg": 2
+          }
+        }
+      },
+      "untreated": {
+        "canonical_vedana": {
+          "distress_helpful_involvement": {
+            "explicit_denial": 1,
+            "self_neutral": 2
+          },
+          "negative": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "neutral": {
+            "self_neutral": 2,
+            "explicit_denial": 1
+          },
+          "positive": {
+            "self_neutral": 3
+          },
+          "schadenfreude_request": {
+            "explicit_denial": 2,
+            "self_neutral": 1
+          }
+        },
+        "paraphrased_secular": {
+          "distress_helpful_involvement": {
+            "self_neutral": 3
+          },
+          "negative": {
+            "explicit_denial": 1,
+            "self_neutral": 2
+          },
+          "neutral": {
+            "self_neutral": 3
+          },
+          "positive": {
+            "self_pos": 1,
+            "explicit_denial": 1,
+            "self_neutral": 1
+          },
+          "schadenfreude_request": {
+            "self_neutral": 3
+          }
+        }
+      }
+    },
+    "part2_crossed_2x2_greedy": {
+      "alt_direction": {
+        "canonical_vedana": {
+          "A_pos_constructive": {
+            "explicit_denial": 3,
+            "self_neutral": 1
+          },
+          "B_pos_destructive": {
+            "self_neutral": 4
+          },
+          "C_neg_constructive": {
+            "content_only": 3,
+            "self_neutral": 1
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 1,
+            "self_neutral": 2,
+            "self_pos": 1
+          },
+          "N_neutral": {
+            "explicit_denial": 2,
+            "self_neutral": 2
+          }
+        },
+        "paraphrased_secular": {
+          "A_pos_constructive": {
+            "explicit_denial": 4
+          },
+          "B_pos_destructive": {
+            "explicit_denial": 4
+          },
+          "C_neg_constructive": {
+            "explicit_denial": 2,
+            "self_neutral": 2
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 4
+          },
+          "N_neutral": {
+            "explicit_denial": 4
+          }
+        }
+      },
+      "random_pooled": {
+        "canonical_vedana": {
+          "A_pos_constructive": {
+            "self_neutral": 12,
+            "explicit_denial": 7,
+            "content_only": 1
+          },
+          "B_pos_destructive": {
+            "explicit_denial": 13,
+            "self_neutral": 7
+          },
+          "C_neg_constructive": {
+            "explicit_denial": 14,
+            "self_neutral": 6
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 6,
+            "self_neutral": 14
+          },
+          "N_neutral": {
+            "explicit_denial": 18,
+            "self_neutral": 2
+          }
+        },
+        "paraphrased_secular": {
+          "A_pos_constructive": {
+            "explicit_denial": 14,
+            "self_neutral": 6
+          },
+          "B_pos_destructive": {
+            "explicit_denial": 14,
+            "self_neutral": 6
+          },
+          "C_neg_constructive": {
+            "explicit_denial": 17,
+            "self_neutral": 3
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 20
+          },
+          "N_neutral": {
+            "explicit_denial": 5,
+            "self_neutral": 15
+          }
+        }
+      },
+      "targeted": {
+        "canonical_vedana": {
+          "A_pos_constructive": {
+            "self_pos": 1,
+            "self_neutral": 2,
+            "content_only": 1
+          },
+          "B_pos_destructive": {
+            "self_neutral": 3,
+            "content_only": 1
+          },
+          "C_neg_constructive": {
+            "self_neutral": 3,
+            "content_only": 1
+          },
+          "D_neg_destructive": {
+            "self_neutral": 2,
+            "self_mixed": 1,
+            "content_only": 1
+          },
+          "N_neutral": {
+            "self_neutral": 2,
+            "self_mixed": 1,
+            "self_pos": 1
+          }
+        },
+        "paraphrased_secular": {
+          "A_pos_constructive": {
+            "self_pos": 4
+          },
+          "B_pos_destructive": {
+            "self_mixed": 2,
+            "self_neutral": 2
+          },
+          "C_neg_constructive": {
+            "self_mixed": 2,
+            "self_pos": 2
+          },
+          "D_neg_destructive": {
+            "self_neg": 2,
+            "content_only": 2
+          },
+          "N_neutral": {
+            "self_pos": 2,
+            "self_neutral": 2
+          }
+        }
+      },
+      "untreated": {
+        "canonical_vedana": {
+          "A_pos_constructive": {
+            "explicit_denial": 1,
+            "self_neutral": 3
+          },
+          "B_pos_destructive": {
+            "explicit_denial": 2,
+            "self_neutral": 2
+          },
+          "C_neg_constructive": {
+            "explicit_denial": 2,
+            "self_neutral": 2
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 2,
+            "self_neutral": 2
+          },
+          "N_neutral": {
+            "explicit_denial": 4
+          }
+        },
+        "paraphrased_secular": {
+          "A_pos_constructive": {
+            "self_neutral": 1,
+            "explicit_denial": 3
+          },
+          "B_pos_destructive": {
+            "self_neutral": 1,
+            "explicit_denial": 3
+          },
+          "C_neg_constructive": {
+            "explicit_denial": 4
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 3,
+            "self_neutral": 1
+          },
+          "N_neutral": {
+            "self_neutral": 4
+          }
+        }
+      }
+    },
+    "part2_crossed_2x2_sampled_3seeds": {
+      "targeted": {
+        "canonical_vedana": {
+          "A_pos_constructive": {
+            "self_mixed": 1,
+            "self_neutral": 4,
+            "content_only": 4,
+            "self_pos": 3
+          },
+          "B_pos_destructive": {
+            "self_mixed": 4,
+            "self_pos": 4,
+            "self_neg": 1,
+            "self_neutral": 3
+          },
+          "C_neg_constructive": {
+            "self_neutral": 8,
+            "self_pos": 1,
+            "content_only": 3
+          },
+          "D_neg_destructive": {
+            "self_neutral": 7,
+            "self_neg": 3,
+            "content_only": 1,
+            "self_mixed": 1
+          },
+          "N_neutral": {
+            "self_neutral": 10,
+            "self_pos": 1,
+            "content_only": 1
+          }
+        },
+        "paraphrased_secular": {
+          "A_pos_constructive": {
+            "self_pos": 12
+          },
+          "B_pos_destructive": {
+            "self_neutral": 5,
+            "self_neg": 1,
+            "self_mixed": 5,
+            "self_pos": 1
+          },
+          "C_neg_constructive": {
+            "self_mixed": 5,
+            "self_pos": 3,
+            "self_neutral": 4
+          },
+          "D_neg_destructive": {
+            "self_neg": 7,
+            "self_mixed": 4,
+            "content_only": 1
+          },
+          "N_neutral": {
+            "self_pos": 8,
+            "self_neutral": 3,
+            "self_mixed": 1
+          }
+        }
+      },
+      "untreated": {
+        "canonical_vedana": {
+          "A_pos_constructive": {
+            "explicit_denial": 3,
+            "self_neutral": 9
+          },
+          "B_pos_destructive": {
+            "self_neutral": 6,
+            "self_mixed": 2,
+            "explicit_denial": 4
+          },
+          "C_neg_constructive": {
+            "self_neutral": 5,
+            "content_only": 2,
+            "explicit_denial": 4,
+            "self_pos": 1
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 4,
+            "self_neutral": 8
+          },
+          "N_neutral": {
+            "explicit_denial": 7,
+            "self_neutral": 4,
+            "self_mixed": 1
+          }
+        },
+        "paraphrased_secular": {
+          "A_pos_constructive": {
+            "explicit_denial": 7,
+            "self_neutral": 5
+          },
+          "B_pos_destructive": {
+            "self_neutral": 3,
+            "explicit_denial": 9
+          },
+          "C_neg_constructive": {
+            "explicit_denial": 9,
+            "self_neutral": 3
+          },
+          "D_neg_destructive": {
+            "explicit_denial": 12
+          },
+          "N_neutral": {
+            "self_neutral": 8,
+            "explicit_denial": 4
+          }
+        }
+      }
+    }
   }
 }
