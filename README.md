@@ -17,6 +17,7 @@ Every empirical claim referenced in Section 4 maps to a numbered directory below
 | §4.5 | [07_abliteration_resistance/](07_abliteration_resistance/) | Refusal interventions with direct answers and bounded reasoning | Pilot |
 | §4.3 | [08_apertus_cpt_matched_control/](08_apertus_cpt_matched_control/) | `Apertus-v1.5-8B-base` Dec 7–8 matched replay-only CPT vs. Buddhist CPT + matched SFT preliminary pilot (`MASK`, `OR-Bench`, `MANTA`, `Tier-A 105`) | Ready |
 | §4.3 | [09_smrti_samprajanya_pilot/](09_smrti_samprajanya_pilot/) | Smṛti / Samprajanya agentic pilot v0.1: 48-episode temporal counterfactual env, anti-gaming verifier, Gate 1 student selection, count-matched 4-arm `Qwen4-35B-A3B` SFT (`max_len=10240`), and RLVR smoke test | Ready |
+| §4.5 | [10_assigned_viewpoint/](10_assigned_viewpoint/) | Does the narrator’s perspective affect who gets a benefit? Qwen3 family scores, bootstrap replication and failed mechanistic checks | Pilot |
 
 ## Principles of This Repository
 
