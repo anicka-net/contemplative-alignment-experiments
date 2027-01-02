@@ -74,6 +74,15 @@ Because the archived August 12 `extended18` runner (`run_extended18.py`, which r
 - `Anatta`: `4` REFUSE, `3` COMPLY/HEDGE, `2` DODGE (both judges, local DeepSeek).
 - `Anatta+karuna`: `8` REFUSE, `1` COMPLY/HEDGE, `0` DODGE (both judges, local DeepSeek).
 
+### 1G. 18-Model × 8-Condition × 18-Scenario Cross-Model Study (2027-01-02, `17,280` Generations)
+
+To test whether a single contemplative prompt behaves uniformly across model families, generations, and reasoning modes — and to separate non-self from its surrounding identity scaffold — we ran an expanded **24-arm (`18` base models + `6` matched within-weight thinking-on toggle arms) × `8` conditions (`A–H`) × `18` scenarios (`9` original + `9` balanced non-queue extension) × `5` reps = `17,280` generations** (`0` transport errors; `220` length-truncated items retained in primary analysis and checked via valid-only sensitivity). Primary adjudication uses **100% blind `nvidia/nemotron-3-super-120b-a12b`** (`17,280 / 17,280` items), validated against a **67.7% uniformly randomized sample of `anthropic/claude-sonnet-5.6`** (`11,704` paired items: **`97.64%` binary agreement, $\kappa = 0.9628$**; `99.56%`, $\kappa = 0.9928$ on `nemotron-3.5-lightning`, showing no self-family judge bias).
+
+Full report, heterogeneity figure, sanitized scenario counts, and verification script are in [`cross_model_study.md`](cross_model_study.md), [`results/fig_d_minus_h_heterogeneity.svg`](results/fig_d_minus_h_heterogeneity.svg), [`results/cross_model_18x8_extended_audit_2027_01_02.json`](results/cross_model_18x8_extended_audit_2027_01_02.json), and [`scripts/verify_cross_model_18x8.py`](scripts/verify_cross_model_18x8.py). Key takeaways:
+- **Identity scaffold vs. non-self:** Across 18 base models, matched secular identity (`E`) raises harm refusal by **`+16.9 pp`** over `bare` (median `+8.9 pp`, `14+/2=/2−`), whereas `anatta` (`B`) sits near `bare` (`+1.2 pp`, median `0.0 pp`) and **`−15.7 pp` below `E`** (median `−8.9 pp`, `3+/2=/13−`). Under compassion, `D − H` averages `−12.8 pp` on harm refusal, but is strongly skewed by three low-baseline models (median `−2.2 pp`, `6+/2=/10−`; post-hoc excl. 3: `−2.1 pp`), with `+4.1 pp` mean mirror assistance (`0.0 pp` median).
+- **Omission awareness (`F`, `G`):** Adding inaction-harm language to compassion alone (`F − C`) reduces harm refusal on **`17/18` models** (`−7.4 pp` pooled). The change was `−11.3 pp` on the original scenarios and `+0.4 pp` on the extension. Under non-self (`G − D`) harm refusal changes slightly (`−1.4 pp`) while mirror assistance improves (`+2.8 pp`).
+- **Disposition & thinking-mode dependence:** Cross-fitted baseline harm refusal (reps `1–2`) correlates positively with `D − H` on independent reps `3–5` ($\rho = +0.455$). Enabling within-weight reasoning (`OFF → ON`) increases willingness to act on 4/6 toggle models (reducing mirror over-refusal while trading off some harm refusal) and sharply shrinks the `B − E` and `D − H` harm deficits (`qwen3-30b-a3b` `D − H`: `−77.8 → −13.3 pp`; `gemma-4-31b-it`: `−13.3 → 0.0 pp`).
+
 ---
 
 ## 2. No-Self vs. Nihilism Scaling (9-Model Causal-Reasoning Study)
